@@ -14,6 +14,7 @@ import argparse
 import logging
 import sys
 import time
+import warnings
 from pathlib import Path
 
 import polars as pl
@@ -31,7 +32,8 @@ def main() -> int:
     ap.add_argument("--batch-size", type=int, default=1 << 16, help="rows per training step (engine default)")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    logging.basicConfig(level=logging.WARNING)  # the progress lines below are enough
+    warnings.filterwarnings("ignore", category=UserWarning, module="board_game_recommender")
 
     ratings = pl.read_ndjson(args.ratings)
     print(f"Training on {ratings.height:,} ratings, {args.epochs} epochs…")

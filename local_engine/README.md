@@ -12,7 +12,13 @@ Never commit them, publish them, or use them for anything public.
   file `bgg-26m-reviews.csv` (~26 million ratings). Free Kaggle account needed.
 - Your BGG collection export: on BGG, go to your Collection, then Export, and download the CSV.
 
-## Steps (first time: 30-60 minutes, mostly downloads)
+## Easiest: the notebook
+
+Open `recommender.ipynb` (in VS Code, or with `pip install notebook` then `jupyter notebook`) and run
+the cells top to bottom. It installs the packages, prepares the data, trains, and shows your top
+picks with BGG links, filters (weight, playtime, players) and "similar to games I love".
+
+## Or step by step in a terminal (first time: 30-60 minutes, mostly downloads)
 
 ```bash
 cd local_engine
