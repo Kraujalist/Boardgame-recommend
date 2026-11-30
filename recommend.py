@@ -7,8 +7,10 @@ How it works (plain statistics, no machine-learning model is trained):
   2. Find BGG users who also rated your favourites 8+ ("people with your taste").
   3. Read their rated collections and measure how closely their ratings match yours
      on the games you both rated.
-  4. For every game you haven't got (owned, rated, wishlist, ...), predict your rating from
-     how much the most similar users liked it compared with their own average.
+  4. For every game you haven't got (owned, rated, wishlist, swiped, ...), predict your rating
+     from how much the most similar users liked it compared with their own average.
+     Your Table or Throw swipes count as extra ratings when matching users, and a second
+     signal ("fans of your favourites also loved X") nudges the ranking.
   5. Add game details (weight, playtime, BGG rank, mechanics) and a reason
      ("fans of Inis and Kemet loved this").
 
@@ -53,6 +55,7 @@ STATE_FILE = HERE / "recommend_state.json"
 CSV_FILE = HERE / "recommendations.csv"
 MD_FILE = HERE / "recommendations.md"
 POOL_FILE = HERE / "pool.json"
+SWIPES_FILE = HERE / "swipes.json"  # Table or Throw choices, synced from the page
 API = "https://boardgamegeek.com/xmlapi2"
 
 # ------------------------------------------------------------------ settings
@@ -60,13 +63,16 @@ RUN_EVERY_DAYS = 30        # skip if refreshed less than this many days ago (unl
 LIKED_MIN = 8.0            # your ratings at or above this are "favourites"
 MAX_SEEDS = 15             # favourites used to find similar users
 COMMENT_PAGES = 3          # pages of 100 ratings read per favourite
-MAX_NEIGHBOURS = 150       # similar users whose collections are read
+MAX_NEIGHBOURS = 250       # users whose collections are read
 MIN_COMMON = 4             # games a user must have rated in common with you
 MIN_FANS = 5               # similar users who must have rated a game for it to count
 SHRINK = 5                 # pulls predictions with few ratings towards your average
 TOP_N = 40                 # games written to the output files
 POOL_N = 250               # games exported (with box art) for the smash-or-pass page
-REQUEST_GAP = 2.5          # seconds between BGG requests (be polite)
+REQUEST_GAP = 5.0          # seconds between BGG requests (BGG's guidance)
+TABLE_RATING = 8.5         # a "Table it" swipe counts as this rating when matching users
+THROW_RATING = 4.5         # a "Throw it" swipe counts as this
+ITEM_WEIGHT = 0.4          # how much the game-to-game signal moves the ranking
 
 
 # ------------------------------------------------------------------ BGG access
@@ -289,6 +295,31 @@ def predict(mine: dict[str, float], neighbours: dict[str, dict], exclude: set[st
     return out
 
 
+def item_signal(candidates: list[str], users: dict[str, dict], favourites: dict[str, str],
+                mine: dict[str, float]) -> dict[str, float]:
+    """Game-to-game: how much more often fans of your favourites love a game than users overall
+    (a lift, averaged over your favourites and weighted by how much you love each one)."""
+    loved = {u: {g for g, r in rs.items() if r >= LIKED_MIN} for u, rs in users.items()}
+    n_users = len(loved) or 1
+    out = {}
+    for g in candidates:
+        base = sum(1 for s in loved.values() if g in s) / n_users
+        if base == 0:
+            continue
+        num = den = 0.0
+        for fav in favourites:
+            fans = [s for s in loved.values() if fav in s]
+            if len(fans) < 5:
+                continue
+            share = sum(1 for s in fans if g in s) / len(fans)
+            w = mine.get(fav, LIKED_MIN) - LIKED_MIN + 1
+            num += w * (share / base)
+            den += w
+        if den:
+            out[g] = num / den
+    return out
+
+
 def reasons(game_id: str, fans: list[str], neighbours: dict, favourites: dict[str, str]) -> list[str]:
     """Your favourites most often also loved (8+) by the users who loved this game."""
     lovers = [u for u in fans if neighbours[u]["ratings"].get(game_id, 0) >= LIKED_MIN]
@@ -381,6 +412,16 @@ def main() -> int:
         collection[g]["name"] = d["name"] or collection[g]["name"]
     mine = {g: v["rating"] for g, v in collection.items() if v["rating"] is not None}
     exclude = set(collection)
+    swipes = json.loads(SWIPES_FILE.read_text()) if SWIPES_FILE.exists() else {}
+    matching = dict(mine)  # your ratings plus swipes, used to find people with your taste
+    for g, s in swipes.items():
+        exclude.add(g)
+        if g not in mine and s.get("choice") in ("table", "throw"):
+            matching[g] = TABLE_RATING if s["choice"] == "table" else THROW_RATING
+    if swipes:
+        n_t = sum(1 for s in swipes.values() if s.get("choice") == "table")
+        n_x = sum(1 for s in swipes.values() if s.get("choice") == "throw")
+        print(f"Using {n_t} tabled and {n_x} thrown games from Table or Throw.")
     favourites = dict(
         sorted(
             ((g, collection[g]["name"]) for g, r in mine.items() if r >= LIKED_MIN),
@@ -405,10 +446,11 @@ def main() -> int:
     print(f"{len(votes)} users share at least one favourite; reading the top {len(candidates)} collections.")
 
     # 3. Their collections and how well their taste matches yours.
-    neighbours = {}
+    neighbours, users = {}, {}
     for u, coll in fetch_collections_bulk(candidates).items():
         ratings = {g: v["rating"] for g, v in coll.items() if v["rating"] is not None}
-        sim, common = similarity(mine, ratings)
+        users[u] = ratings
+        sim, common = similarity(matching, ratings)
         if sim > 0:
             neighbours[u] = {"sim": sim, "ratings": ratings, "mean": mean(ratings.values()), "common": common}
     print(f"{len(neighbours)} users with similar taste.")
@@ -419,6 +461,15 @@ def main() -> int:
     # 4. Predict, then 5. add details and reasons.
     have_bases = {base_name(v["name"]) for v in collection.values()}
     preds = predict(mine, neighbours, exclude)
+    # Blend in the game-to-game signal for the ranking (the shown prediction stays as is).
+    lift = item_signal([p["id"] for p in preds], users, favourites, mine)
+    if lift:
+        vals = list(lift.values())
+        mu_l = mean(vals)
+        sd_l = math.sqrt(mean((v - mu_l) ** 2 for v in vals)) or 1
+        for p in preds:
+            p["rank_score"] = p["score"] + ITEM_WEIGHT * (lift.get(p["id"], mu_l) - mu_l) / sd_l
+        preds.sort(key=lambda p: -p["rank_score"])
     details = fetch_details([p["id"] for p in preds[: POOL_N + 60]])
     preds = [
         p for p in preds
