@@ -10,6 +10,9 @@ ratings added.
               ID / game_id / bgg_id, rating / bgg_user_rating); override with
               --user-col / --game-col / --rating-col.
 --collection  your own collection export from BGG (Collection page -> Export -> CSV).
+--swipes      optional: swipes.json from the Table or Throw page (default: ../swipes.json if it
+              exists). "Table it" counts as a rating of 8.5 and "Throw it" as 4.5, for games you
+              haven't rated yourself.
 
 Writes data/ratings.jl (for training) and data/games.csv (id -> name, if the dataset has
 names). Everything stays in data/, which git ignores.
@@ -18,6 +21,7 @@ names). Everything stays in data/, which git ignores.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -54,6 +58,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ratings", required=True, type=Path)
     ap.add_argument("--collection", required=True, type=Path)
+    ap.add_argument("--swipes", type=Path, default=HERE.parent / "swipes.json",
+                    help="Table or Throw swipes (default: ../swipes.json, skipped if missing)")
+    ap.add_argument("--table-rating", type=float, default=8.5)
+    ap.add_argument("--throw-rating", type=float, default=4.5)
     ap.add_argument("--username", default="snorby", help="your BGG username (default: snorby)")
     ap.add_argument("--user-col")
     ap.add_argument("--game-col")
@@ -96,6 +104,21 @@ def main() -> int:
         .filter(pl.col("bgg_user_rating") > 0)
     )
     print(f"Your ratings from the export: {mine.height}")
+
+    # Table or Throw swipes as extra ratings, for games you haven't rated yourself.
+    if args.swipes and args.swipes.exists():
+        swipes = json.loads(args.swipes.read_text())
+        rated = set(mine["bgg_id"].to_list())
+        extra = [
+            {"bgg_user_name": me, "bgg_id": int(g),
+             "bgg_user_rating": args.table_rating if s.get("choice") == "table" else args.throw_rating}
+            for g, s in swipes.items()
+            if s.get("choice") in ("table", "throw") and g.isdigit() and int(g) not in rated
+        ]
+        if extra:
+            mine = pl.concat([mine, pl.DataFrame(extra, schema=mine.schema)])
+        n_t = sum(1 for e in extra if e["bgg_user_rating"] == args.table_rating)
+        print(f"Added {len(extra)} swipes as ratings ({n_t} tabled, {len(extra) - n_t} thrown).")
 
     # Keep users and games with enough ratings (smaller and better), but always keep you.
     game_counts = ratings.group_by("bgg_id").len().filter(pl.col("len") >= args.min_game_ratings)

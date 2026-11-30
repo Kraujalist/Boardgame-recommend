@@ -4,7 +4,8 @@ Step 3: your recommendations from the trained model.
 
     python recommend_me.py --collection data/collection.csv
 
-Leaves out everything in your BGG collection (owned, rated, wishlist, ...) and writes
+Leaves out everything in your BGG collection (owned, rated, wishlist, ...) and every game you
+swiped on the Table or Throw page, and writes
 data/my_recommendations.csv. With --like you get games similar to ones you name instead:
 
     python recommend_me.py --collection data/collection.csv --like 155821 39463
@@ -13,6 +14,7 @@ data/my_recommendations.csv. With --like you get games similar to ones you name 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -29,6 +31,8 @@ def main() -> int:
     ap.add_argument("--username", default="snorby")
     ap.add_argument("--games", type=Path, default=HERE / "data" / "games.csv", help="id -> name (from prepare.py)")
     ap.add_argument("--like", type=int, nargs="*", help="BGG ids: show games similar to these instead")
+    ap.add_argument("--swipes", type=Path, default=HERE.parent / "swipes.json",
+                    help="leave out games you already swiped (default: ../swipes.json if it exists)")
     ap.add_argument("--top", type=int, default=100)
     ap.add_argument("--out", type=Path, default=HERE / "data" / "my_recommendations.csv")
     args = ap.parse_args()
@@ -40,6 +44,8 @@ def main() -> int:
 
     collection = pl.read_csv(args.collection, infer_schema_length=0)
     have = set(collection["objectid"].cast(pl.Int64, strict=False).drop_nulls().to_list())
+    if args.swipes and args.swipes.exists():
+        have |= {int(g) for g in json.loads(args.swipes.read_text()) if g.isdigit()}
 
     if args.like:
         recs = model.recommend_similar(args.like)

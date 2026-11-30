@@ -1,194 +1,920 @@
 {
- "125153": {
-  "choice": "table",
-  "name": "The Gallerist"
- },
- "14105": {
-  "choice": "throw",
-  "name": "Commands & Colors: Ancients"
- },
- "146886": {
-  "choice": "throw",
-  "name": "La Granja"
- },
- "155068": {
-  "choice": "throw",
-  "name": "Arcadia Quest"
- },
- "157354": {
-  "choice": "table",
-  "name": "Five Tribes: The Djinns of Naqala"
- },
- "161614": {
-  "choice": "table",
-  "name": "Stockpile"
- },
- "165722": {
-  "choice": "table",
-  "name": "KLASK"
- },
- "169426": {
-  "choice": "table",
-  "name": "Roll Player"
- },
- "170216": {
-  "choice": "table",
-  "name": "Blood Rage"
- },
- "179803": {
-  "choice": "throw",
-  "name": "Arcadia Quest: Inferno"
- },
- "182874": {
-  "choice": "throw",
-  "name": "Grand Austria Hotel"
- },
- "188": {
-  "choice": "table",
-  "name": "Go"
- },
- "196340": {
-  "choice": "throw",
-  "name": "Yokohama"
- },
- "202426": {
-  "choice": "table",
-  "name": "Sidereal Confluence"
- },
- "206051": {
-  "choice": "throw",
-  "name": "Insider"
- },
- "218417": {
-  "choice": "throw",
-  "name": "Aeon's End: War Eternal"
- },
- "220308": {
-  "choice": "table",
-  "name": "Gaia Project"
- },
- "225694": {
-  "choice": "table",
-  "name": "Decrypto"
- },
- "249259": {
-  "choice": "table",
-  "name": "War Chest"
- },
- "251247": {
-  "choice": "throw",
-  "name": "Barrage"
- },
- "253344": {
-  "choice": "table",
-  "name": "Cthulhu: Death May Die"
- },
- "25613": {
-  "choice": "throw",
-  "name": "Through the Ages: A Story of Civilization"
- },
- "256916": {
-  "choice": "table",
-  "name": "Concordia Venus"
- },
- "266507": {
-  "choice": "throw",
-  "name": "Clank! Legacy: Acquisitions Incorporated"
- },
- "269385": {
-  "choice": "throw",
-  "name": "The Lord of the Rings: Journeys in Middle-Earth"
- },
- "271320": {
-  "choice": "table",
-  "name": "The Castles of Burgundy"
- },
- "279537": {
-  "choice": "throw",
-  "name": "The Search for Planet X"
- },
- "286096": {
-  "choice": "throw",
-  "name": "Tapestry"
- },
- "300322": {
-  "choice": "throw",
-  "name": "Hallertau"
- },
- "304420": {
-  "choice": "throw",
-  "name": "Bonfire"
- },
- "304783": {
-  "choice": "throw",
-  "name": "Hadrian's Wall"
- },
- "322289": {
-  "choice": "throw",
-  "name": "Darwin's Journey"
- },
- "367517": {
-  "choice": "table",
-  "name": "La Famiglia: The Great Mafia War"
- },
- "371688": {
-  "choice": "table",
-  "name": "Huang"
- },
- "383179": {
-  "choice": "table",
-  "name": "Age of Innovation"
- },
- "4098": {
-  "choice": "throw",
-  "name": "Age of Steam"
- },
- "418059": {
-  "choice": "throw",
-  "name": "SETI: Search for Extraterrestrial Intelligence"
- },
- "421006": {
-  "choice": "table",
-  "name": "The Lord of the Rings: Duel for Middle-earth"
- },
- "434367": {
-  "choice": "table",
-  "name": "Nippon: Zaibatsu"
- },
- "434654": {
-  "choice": "throw",
-  "name": "Toy Battle"
- },
- "46213": {
-  "choice": "table",
-  "name": "Telestrations"
- },
- "47": {
-  "choice": "table",
-  "name": "Chinatown"
- },
- "5": {
-  "choice": "table",
-  "name": "Acquire"
- },
- "521": {
-  "choice": "table",
-  "name": "Crokinole"
- },
- "62219": {
-  "choice": "table",
-  "name": "Dominant Species"
- },
- "77423": {
-  "choice": "throw",
-  "name": "The Lord of the Rings: The Card Game"
- },
- "82222": {
-  "choice": "table",
-  "name": "Xia: Legends of a Drift System"
- },
- "84876": {
-  "choice": "table",
-  "name": "The Castles of Burgundy"
- }
+"102794": {
+"choice": "table"
+},
+"104006": {
+"choice": "table"
+},
+"10630": {
+"choice": "table"
+},
+"11": {
+"choice": "table"
+},
+"115746": {
+"choice": "table"
+},
+"118048": {
+"choice": "table"
+},
+"120677": {
+"choice": "table"
+},
+"12333": {
+"choice": "table"
+},
+"124742": {
+"choice": "table"
+},
+"125153": {
+"choice": "table"
+},
+"126163": {
+"choice": "table"
+},
+"128621": {
+"choice": "table"
+},
+"129736": {
+"choice": "table"
+},
+"147020": {
+"choice": "table"
+},
+"148949": {
+"choice": "table"
+},
+"154203": {
+"choice": "table"
+},
+"157354": {
+"choice": "table"
+},
+"160477": {
+"choice": "table"
+},
+"161533": {
+"choice": "table"
+},
+"161614": {
+"choice": "table"
+},
+"161936": {
+"choice": "table"
+},
+"162082": {
+"choice": "table"
+},
+"163068": {
+"choice": "table"
+},
+"163968": {
+"choice": "table"
+},
+"165722": {
+"choice": "table"
+},
+"169426": {
+"choice": "table"
+},
+"170216": {
+"choice": "table"
+},
+"171131": {
+"choice": "table"
+},
+"172": {
+"choice": "table"
+},
+"175640": {
+"choice": "table"
+},
+"175914": {
+"choice": "table"
+},
+"176494": {
+"choice": "table"
+},
+"182631": {
+"choice": "table"
+},
+"184921": {
+"choice": "table"
+},
+"18602": {
+"choice": "table"
+},
+"188": {
+"choice": "table"
+},
+"189932": {
+"choice": "table"
+},
+"199966": {
+"choice": "table"
+},
+"201808": {
+"choice": "table"
+},
+"202426": {
+"choice": "table"
+},
+"205896": {
+"choice": "table"
+},
+"209418": {
+"choice": "table"
+},
+"209685": {
+"choice": "table"
+},
+"215": {
+"choice": "table"
+},
+"215311": {
+"choice": "table"
+},
+"216132": {
+"choice": "table"
+},
+"216734": {
+"choice": "table"
+},
+"217372": {
+"choice": "table"
+},
+"219513": {
+"choice": "table"
+},
+"220308": {
+"choice": "table"
+},
+"223040": {
+"choice": "table"
+},
+"223770": {
+"choice": "table"
+},
+"225694": {
+"choice": "table"
+},
+"227935": {
+"choice": "table"
+},
+"229853": {
+"choice": "table"
+},
+"230253": {
+"choice": "table"
+},
+"230802": {
+"choice": "table"
+},
+"231733": {
+"choice": "table"
+},
+"232405": {
+"choice": "table"
+},
+"232832": {
+"choice": "table"
+},
+"233371": {
+"choice": "table"
+},
+"233867": {
+"choice": "table"
+},
+"234277": {
+"choice": "table"
+},
+"236457": {
+"choice": "table"
+},
+"237182": {
+"choice": "table"
+},
+"2398": {
+"choice": "table"
+},
+"240980": {
+"choice": "table"
+},
+"242639": {
+"choice": "table"
+},
+"249259": {
+"choice": "table"
+},
+"249381": {
+"choice": "table"
+},
+"2511": {
+"choice": "table"
+},
+"251219": {
+"choice": "table"
+},
+"252526": {
+"choice": "table"
+},
+"253344": {
+"choice": "table"
+},
+"254640": {
+"choice": "table"
+},
+"256226": {
+"choice": "table"
+},
+"256916": {
+"choice": "table"
+},
+"266524": {
+"choice": "table"
+},
+"266722": {
+"choice": "table"
+},
+"268864": {
+"choice": "table"
+},
+"269207": {
+"choice": "table"
+},
+"271320": {
+"choice": "table"
+},
+"27162": {
+"choice": "table"
+},
+"274364": {
+"choice": "table"
+},
+"285967": {
+"choice": "table"
+},
+"295374": {
+"choice": "table"
+},
+"295564": {
+"choice": "table"
+},
+"296100": {
+"choice": "table"
+},
+"299659": {
+"choice": "table"
+},
+"306040": {
+"choice": "table"
+},
+"307002": {
+"choice": "table"
+},
+"308765": {
+"choice": "table"
+},
+"310873": {
+"choice": "table"
+},
+"321608": {
+"choice": "table"
+},
+"323612": {
+"choice": "table"
+},
+"329839": {
+"choice": "table"
+},
+"337627": {
+"choice": "table"
+},
+"338960": {
+"choice": "table"
+},
+"339789": {
+"choice": "table"
+},
+"342070": {
+"choice": "table"
+},
+"34635": {
+"choice": "table"
+},
+"348450": {
+"choice": "table"
+},
+"356033": {
+"choice": "table"
+},
+"363307": {
+"choice": "table"
+},
+"364073": {
+"choice": "table"
+},
+"365717": {
+"choice": "table"
+},
+"367041": {
+"choice": "table"
+},
+"367498": {
+"choice": "table"
+},
+"367517": {
+"choice": "table"
+},
+"368061": {
+"choice": "table"
+},
+"371330": {
+"choice": "table"
+},
+"371688": {
+"choice": "table"
+},
+"383179": {
+"choice": "table"
+},
+"384213": {
+"choice": "table"
+},
+"385331": {
+"choice": "table"
+},
+"386937": {
+"choice": "table"
+},
+"391137": {
+"choice": "table"
+},
+"391163": {
+"choice": "table"
+},
+"398": {
+"choice": "table"
+},
+"408180": {
+"choice": "table"
+},
+"40834": {
+"choice": "table"
+},
+"413246": {
+"choice": "table"
+},
+"421006": {
+"choice": "table"
+},
+"425549": {
+"choice": "table"
+},
+"429293": {
+"choice": "table"
+},
+"432": {
+"choice": "table"
+},
+"432456": {
+"choice": "table"
+},
+"434367": {
+"choice": "table"
+},
+"440007": {
+"choice": "table"
+},
+"440540": {
+"choice": "table"
+},
+"45": {
+"choice": "table"
+},
+"452211": {
+"choice": "table"
+},
+"453740": {
+"choice": "table"
+},
+"456440": {
+"choice": "table"
+},
+"46": {
+"choice": "table"
+},
+"46213": {
+"choice": "table"
+},
+"47": {
+"choice": "table"
+},
+"5": {
+"choice": "table"
+},
+"50": {
+"choice": "table"
+},
+"503": {
+"choice": "table"
+},
+"521": {
+"choice": "table"
+},
+"62219": {
+"choice": "table"
+},
+"66589": {
+"choice": "table"
+},
+"70149": {
+"choice": "table"
+},
+"82222": {
+"choice": "table"
+},
+"84876": {
+"choice": "table"
+},
+"97786": {
+"choice": "table"
+},
+"102680": {
+"choice": "throw"
+},
+"108745": {
+"choice": "throw"
+},
+"111341": {
+"choice": "throw"
+},
+"117959": {
+"choice": "throw"
+},
+"121921": {
+"choice": "throw"
+},
+"122515": {
+"choice": "throw"
+},
+"123123": {
+"choice": "throw"
+},
+"123570": {
+"choice": "throw"
+},
+"125618": {
+"choice": "throw"
+},
+"127060": {
+"choice": "throw"
+},
+"129437": {
+"choice": "throw"
+},
+"136888": {
+"choice": "throw"
+},
+"14105": {
+"choice": "throw"
+},
+"143519": {
+"choice": "throw"
+},
+"143693": {
+"choice": "throw"
+},
+"144344": {
+"choice": "throw"
+},
+"144592": {
+"choice": "throw"
+},
+"144733": {
+"choice": "throw"
+},
+"146021": {
+"choice": "throw"
+},
+"1465": {
+"choice": "throw"
+},
+"146508": {
+"choice": "throw"
+},
+"146652": {
+"choice": "throw"
+},
+"146886": {
+"choice": "throw"
+},
+"151347": {
+"choice": "throw"
+},
+"15363": {
+"choice": "throw"
+},
+"155068": {
+"choice": "throw"
+},
+"155362": {
+"choice": "throw"
+},
+"155624": {
+"choice": "throw"
+},
+"155987": {
+"choice": "throw"
+},
+"156336": {
+"choice": "throw"
+},
+"161970": {
+"choice": "throw"
+},
+"163412": {
+"choice": "throw"
+},
+"164153": {
+"choice": "throw"
+},
+"168917": {
+"choice": "throw"
+},
+"170624": {
+"choice": "throw"
+},
+"171623": {
+"choice": "throw"
+},
+"172047": {
+"choice": "throw"
+},
+"172287": {
+"choice": "throw"
+},
+"172386": {
+"choice": "throw"
+},
+"174226": {
+"choice": "throw"
+},
+"176189": {
+"choice": "throw"
+},
+"176734": {
+"choice": "throw"
+},
+"178900": {
+"choice": "throw"
+},
+"179803": {
+"choice": "throw"
+},
+"181279": {
+"choice": "throw"
+},
+"181304": {
+"choice": "throw"
+},
+"182028": {
+"choice": "throw"
+},
+"182874": {
+"choice": "throw"
+},
+"185343": {
+"choice": "throw"
+},
+"187645": {
+"choice": "throw"
+},
+"188866": {
+"choice": "throw"
+},
+"191189": {
+"choice": "throw"
+},
+"192153": {
+"choice": "throw"
+},
+"192291": {
+"choice": "throw"
+},
+"192458": {
+"choice": "throw"
+},
+"193037": {
+"choice": "throw"
+},
+"193042": {
+"choice": "throw"
+},
+"196340": {
+"choice": "throw"
+},
+"198928": {
+"choice": "throw"
+},
+"200853": {
+"choice": "throw"
+},
+"203993": {
+"choice": "throw"
+},
+"205059": {
+"choice": "throw"
+},
+"205398": {
+"choice": "throw"
+},
+"205597": {
+"choice": "throw"
+},
+"206051": {
+"choice": "throw"
+},
+"218333": {
+"choice": "throw"
+},
+"218417": {
+"choice": "throw"
+},
+"21790": {
+"choice": "throw"
+},
+"220": {
+"choice": "throw"
+},
+"220877": {
+"choice": "throw"
+},
+"221194": {
+"choice": "throw"
+},
+"223321": {
+"choice": "throw"
+},
+"227224": {
+"choice": "throw"
+},
+"241451": {
+"choice": "throw"
+},
+"244522": {
+"choice": "throw"
+},
+"244711": {
+"choice": "throw"
+},
+"246684": {
+"choice": "throw"
+},
+"250458": {
+"choice": "throw"
+},
+"251247": {
+"choice": "throw"
+},
+"251661": {
+"choice": "throw"
+},
+"25554": {
+"choice": "throw"
+},
+"25613": {
+"choice": "throw"
+},
+"256730": {
+"choice": "throw"
+},
+"258210": {
+"choice": "throw"
+},
+"258779": {
+"choice": "throw"
+},
+"260428": {
+"choice": "throw"
+},
+"264241": {
+"choice": "throw"
+},
+"2651": {
+"choice": "throw"
+},
+"265188": {
+"choice": "throw"
+},
+"2653": {
+"choice": "throw"
+},
+"266507": {
+"choice": "throw"
+},
+"269385": {
+"choice": "throw"
+},
+"271055": {
+"choice": "throw"
+},
+"271319": {
+"choice": "throw"
+},
+"279537": {
+"choice": "throw"
+},
+"281259": {
+"choice": "throw"
+},
+"282524": {
+"choice": "throw"
+},
+"283155": {
+"choice": "throw"
+},
+"284378": {
+"choice": "throw"
+},
+"285774": {
+"choice": "throw"
+},
+"286096": {
+"choice": "throw"
+},
+"292974": {
+"choice": "throw"
+},
+"293014": {
+"choice": "throw"
+},
+"293141": {
+"choice": "throw"
+},
+"2955": {
+"choice": "throw"
+},
+"296151": {
+"choice": "throw"
+},
+"3": {
+"choice": "throw"
+},
+"300322": {
+"choice": "throw"
+},
+"302723": {
+"choice": "throw"
+},
+"303553": {
+"choice": "throw"
+},
+"304420": {
+"choice": "throw"
+},
+"304783": {
+"choice": "throw"
+},
+"314491": {
+"choice": "throw"
+},
+"31627": {
+"choice": "throw"
+},
+"317985": {
+"choice": "throw"
+},
+"318243": {
+"choice": "throw"
+},
+"322289": {
+"choice": "throw"
+},
+"332772": {
+"choice": "throw"
+},
+"333255": {
+"choice": "throw"
+},
+"337765": {
+"choice": "throw"
+},
+"338093": {
+"choice": "throw"
+},
+"342810": {
+"choice": "throw"
+},
+"345972": {
+"choice": "throw"
+},
+"351913": {
+"choice": "throw"
+},
+"353288": {
+"choice": "throw"
+},
+"355433": {
+"choice": "throw"
+},
+"35677": {
+"choice": "throw"
+},
+"357563": {
+"choice": "throw"
+},
+"366161": {
+"choice": "throw"
+},
+"367966": {
+"choice": "throw"
+},
+"372": {
+"choice": "throw"
+},
+"374173": {
+"choice": "throw"
+},
+"387866": {
+"choice": "throw"
+},
+"393165": {
+"choice": "throw"
+},
+"393429": {
+"choice": "throw"
+},
+"402283": {
+"choice": "throw"
+},
+"402676": {
+"choice": "throw"
+},
+"40692": {
+"choice": "throw"
+},
+"407233": {
+"choice": "throw"
+},
+"4098": {
+"choice": "throw"
+},
+"416851": {
+"choice": "throw"
+},
+"418059": {
+"choice": "throw"
+},
+"42215": {
+"choice": "throw"
+},
+"424219": {
+"choice": "throw"
+},
+"43111": {
+"choice": "throw"
+},
+"434654": {
+"choice": "throw"
+},
+"48726": {
+"choice": "throw"
+},
+"54": {
+"choice": "throw"
+},
+"56692": {
+"choice": "throw"
+},
+"69789": {
+"choice": "throw"
+},
+"73439": {
+"choice": "throw"
+},
+"760": {
+"choice": "throw"
+},
+"77423": {
+"choice": "throw"
+},
+"7854": {
+"choice": "throw"
+},
+"83195": {
+"choice": "throw"
+},
+"9209": {
+"choice": "throw"
+},
+"97207": {
+"choice": "throw"
+},
+"350184": {
+"choice": "skip"
+},
+"92415": {
+"choice": "skip"
+}
 }
