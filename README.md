@@ -17,6 +17,15 @@ Recommends board games from your own BoardGameGeek ratings, and feeds a smash-or
   "because you liked ...".
 - `pool.json`: top 250 with box art, the deck for the smash-or-pass page.
 
+**Table or Throw page** (`page/index.html`, published as a Claude artifact with `pool.json`):
+swipe games to "Table it" or "Throw it". The deck re-ranks as you swipe by counting which
+mechanics, themes, designers, weights and lengths you table or throw, on top of the predicted
+rating. 15% of cards are wildcards from further down the list. Swipes are saved to your account.
+
+**Refreshing** (ask Claude): copy the swipes from the page into `swipes.json`, run the workflow,
+and republish the page with the new `pool.json`. Tabled games count as an 8.5 rating and thrown
+games as 4.5 when matching you with other users, and swiped games leave the deck.
+
 **Setup**: add repository secrets `BGG_USERNAME` and `BGG_TOKEN`, then run
 Actions → Recommendations → Run workflow.
 

@@ -177,7 +177,7 @@ function renderCard() {
       <ul class="chips">
         ${wildcard ? `<li class="wild">Wildcard</li>` : ""}
         <li>${esc(weightBucket(g.weight))} · ${esc(g.weight.toFixed(1))}</li>
-        <li>${esc(g.playtime)} min</li><li>${esc(g.minplayers)}–${esc(g.maxplayers)} players</li>
+        <li>${esc(g.playtime)} min</li><li>${esc(g.minplayers === g.maxplayers ? g.minplayers : g.minplayers + "–" + g.maxplayers)} players</li>
         ${g.bgg_rank ? `<li>BGG #${esc(g.bgg_rank)}</li>` : ""}
       </ul>
       ${g.because ? `<p class="why">Fans of <strong>${esc(g.because)}</strong> loved this.</p>` : ""}
