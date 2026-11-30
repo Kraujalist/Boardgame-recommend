@@ -63,6 +63,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--smash);outline-offs
 .row .v{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
 h2{font-size:20px;margin:18px 0 8px}
 .confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+details.more{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details.more summary{cursor:pointer;font:600 15px Inter,sans-serif;min-height:44px;display:flex;align-items:center;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"＋";margin-left:auto;color:var(--soft)}details.more[open] summary::after{content:"－"}
+.desc{white-space:pre-line;font-size:15px;margin:4px 0 12px}
+.facts{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:6px 12px;font-size:14px;margin:0 0 12px}
+.facts dt{color:var(--soft)}.facts dd{margin:0}
+.lbl{font-size:13px;color:var(--soft);margin:10px 0 6px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
@@ -110,6 +118,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const safeImg = s => typeof s === "string" && s.startsWith("data:image/") ? s : "";
 
 let pool = [], byId = {}, swipes = {}, history = [], current = null, db = null, wildcard = false;
+let moreOpen = false; try { moreOpen = localStorage.getItem("tot-more") === "1"; } catch {}
 
 /* ---------- taste model: counting tables and throws per feature ---------- */
 const weightBucket = w => w < 2 ? "Light" : w < 3 ? "Medium" : w < 3.8 ? "Medium-heavy" : "Heavy";
@@ -182,9 +191,24 @@ function renderCard() {
       </ul>
       ${g.because ? `<p class="why">Fans of <strong>${esc(g.because)}</strong> loved this.</p>` : ""}
       ${liked.length ? `<p class="why">Like games you tabled: <strong>${liked.map(esc).join(", ")}</strong></p>` : ""}
+      <details class="more" id="more" ${moreOpen ? "open" : ""}>
+        <summary>More about this game</summary>
+        ${g.description ? `<p class="desc">${esc(g.description)}</p>` : ""}
+        <dl class="facts">
+          <dt>BGG rating</dt><dd>★ ${esc((g.average || 0).toFixed(1))}${g.usersrated ? ` from ${esc(Number(g.usersrated).toLocaleString("en"))} ratings` : ""}</dd>
+          <dt>Complexity</dt><dd>${esc(g.weight.toFixed(1))} / 5 (${esc(weightBucket(g.weight).toLowerCase())})</dd>
+          ${g.best_players ? `<dt>Best with</dt><dd>${esc(g.best_players)} players</dd>` : ""}
+          ${g.community_age || g.minage ? `<dt>Age</dt><dd>${esc(g.community_age || g.minage)}+${g.community_age && g.minage && g.community_age !== g.minage ? ` (box says ${esc(g.minage)}+)` : ""}</dd>` : ""}
+          ${g.language ? `<dt>Text on cards</dt><dd>${esc(g.language)}</dd>` : ""}
+          ${g.designers.length ? `<dt>Designer</dt><dd>${g.designers.map(esc).join(", ")}</dd>` : ""}
+        </dl>
+        ${g.mechanics.length ? `<div class="lbl">Mechanics</div><ul class="chips">${g.mechanics.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+        ${g.categories.length ? `<div class="lbl">Themes</div><ul class="chips">${g.categories.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+      </details>
       <a class="bgg" href="https://boardgamegeek.com/boardgame/${encodeURIComponent(g.id)}">Open on BGG ↗</a>
     </div>
   </article>`;
+  $("more").addEventListener("toggle", e => { moreOpen = e.target.open; try { localStorage.setItem("tot-more", moreOpen ? "1" : ""); } catch {} });
   bindDrag($("card"));
 }
 function renderSmashed() {
@@ -237,7 +261,7 @@ function undo() {
 }
 function bindDrag(card) {
   let x0 = null, dx = 0;
-  card.addEventListener("pointerdown", e => { if (e.target.closest("a")) return; x0 = e.clientX; dx = 0; card.classList.add("dragging"); card.setPointerCapture(e.pointerId); });
+  card.addEventListener("pointerdown", e => { if (e.target.closest("a, details")) return; x0 = e.clientX; dx = 0; card.classList.add("dragging"); card.setPointerCapture(e.pointerId); });
   card.addEventListener("pointermove", e => {
     if (x0 === null) return; dx = e.clientX - x0;
     card.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;

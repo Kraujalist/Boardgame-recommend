@@ -8,6 +8,10 @@ on:
         description: "Only write results to the log, don't save them"
         type: boolean
         default: false
+      details_only:
+        description: "Only refresh game details for the current deck (2 minutes)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +39,7 @@ jobs:
           BGG_TOKEN: ${{ secrets.BGG_TOKEN }}
           FORCE: "1"
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          ENRICH_ONLY: ${{ inputs.details_only && '1' || '' }}
         run: python recommend.py
 
       - name: Save results

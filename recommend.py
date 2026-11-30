@@ -26,6 +26,7 @@ Environment variables:
 from __future__ import annotations
 
 import base64
+import html
 import csv
 import json
 import re
@@ -211,6 +212,54 @@ def fetch_fans(game_id: str, pages: int) -> dict[str, float]:
     return fans
 
 
+def short_description(raw: str, limit: int = 700) -> str:
+    """BGG descriptions come HTML-escaped with &#10; line breaks; keep the first ~700 characters."""
+    text = html.unescape(html.unescape(raw)).replace("\r", "")
+    text = re.sub(r"<[^>]+>", "", text)
+    paras = [p.strip() for p in text.split("\n") if p.strip()]
+    out = ""
+    for p in paras:
+        if len(out) + len(p) > limit:
+            if not out:
+                cut = p[:limit].rsplit(". ", 1)[0]
+                out = cut + ("." if not cut.endswith(".") else "") + " …"
+            else:
+                out += "\n\n…"
+            break
+        out = (out + "\n\n" + p) if out else p
+    return out
+
+
+def poll_winner(item: ET.Element, name: str) -> str:
+    """The answer with the most votes in one of BGG's community polls."""
+    poll = next((p for p in item.findall("poll") if p.get("name") == name), None)
+    if poll is None:
+        return ""
+    best, votes = "", 0
+    for r in poll.findall("results/result"):
+        v = int(r.get("numvotes") or 0)
+        if v > votes:
+            best, votes = r.get("value") or "", v
+    return best
+
+
+def best_players(item: ET.Element) -> str:
+    """Player counts the community votes 'Best' at (e.g. '3' or '3-4')."""
+    poll = next((p for p in item.findall("poll") if p.get("name") == "suggested_numplayers"), None)
+    if poll is None:
+        return ""
+    best = []
+    for res in poll.findall("results"):
+        counts = {r.get("value"): int(r.get("numvotes") or 0) for r in res.findall("result")}
+        total = sum(counts.values())
+        if total >= 5 and counts.get("Best", 0) == max(counts.values()) and counts.get("Best", 0) > 0:
+            best.append(res.get("numplayers"))
+    nums = [int(b) for b in best if b and b.isdigit()]
+    if not nums:
+        return ", ".join(best)
+    return str(nums[0]) if len(nums) == 1 else f"{min(nums)}-{max(nums)}" if max(nums) - min(nums) + 1 == len(nums) else ", ".join(map(str, nums))
+
+
 def fetch_details(ids: list[str]) -> dict[str, dict]:
     details = {}
     for i in range(0, len(ids), 20):
@@ -234,6 +283,12 @@ def fetch_details(ids: list[str]) -> dict[str, dict]:
                 "average": float(val("statistics/ratings/average") or 0),
                 "bgg_rank": rank if rank and rank.isdigit() else "",
                 "image": (item.findtext("thumbnail") or "").strip(),
+                "description": short_description(item.findtext("description") or ""),
+                "usersrated": int(float(val("statistics/ratings/usersrated") or 0)),
+                "minage": val("minage") or "",
+                "best_players": best_players(item),
+                "community_age": poll_winner(item, "suggested_playerage"),
+                "language": poll_winner(item, "language_dependence"),
                 "designers": [l.get("value") for l in item.findall("link") if l.get("type") == "boardgamedesigner"],
                 "mechanics": [l.get("value") for l in item.findall("link") if l.get("type") == "boardgamemechanic"],
                 "categories": [l.get("value") for l in item.findall("link") if l.get("type") == "boardgamecategory"],
@@ -384,6 +439,8 @@ def write_pool(rows: list[dict], details: dict[str, dict]) -> None:
             "playtime": d["playtime"], "minplayers": d["minplayers"], "maxplayers": d["maxplayers"],
             "average": round(d["average"], 2), "because": r["because_you_liked"],
             "mechanics": d["mechanics"], "categories": d["categories"], "designers": d["designers"],
+            "description": d["description"], "usersrated": d["usersrated"], "minage": d["minage"],
+            "best_players": d["best_players"], "community_age": d["community_age"], "language": d["language"],
             "image": img,
         })
     POOL_FILE.write_text(json.dumps(pool, ensure_ascii=False), encoding="utf-8")
@@ -392,7 +449,26 @@ def write_pool(rows: list[dict], details: dict[str, dict]) -> None:
 
 # ------------------------------------------------------------------ main
 
+def enrich_pool() -> int:
+    """Refresh the details of the games already in pool.json (quick; keeps scores and box art)."""
+    pool = json.loads(POOL_FILE.read_text(encoding="utf-8"))
+    details = fetch_details([g["id"] for g in pool])
+    for g in pool:
+        d = details.get(g["id"])
+        if not d:
+            continue
+        for k in ("name", "year", "minplayers", "maxplayers", "playtime", "bgg_rank", "mechanics", "categories",
+                  "designers", "description", "usersrated", "minage", "best_players", "community_age", "language"):
+            g[k] = d[k]
+        g["weight"], g["average"] = round(d["weight"], 2), round(d["average"], 2)
+    POOL_FILE.write_text(json.dumps(pool, ensure_ascii=False), encoding="utf-8")
+    print(f"Updated details for {sum(1 for g in pool if g['id'] in details)}/{len(pool)} games.")
+    return 0
+
+
 def main() -> int:
+    if os.environ.get("ENRICH_ONLY") == "1":
+        return enrich_pool()
     username = os.environ.get("BGG_USERNAME")
     if not username or not os.environ.get("BGG_TOKEN"):
         print("Set BGG_USERNAME and BGG_TOKEN.", file=sys.stderr)
