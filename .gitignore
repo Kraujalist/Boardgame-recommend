@@ -1,2 +1,6 @@
 __pycache__/
 page/site/
+# Local engine: data and trained model stay on your computer, never in this repo
+local_engine/data/
+*.npz
+*.jl
