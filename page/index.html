@@ -71,6 +71,9 @@ details.more summary::after{content:"＋";margin-left:auto;color:var(--soft)}det
 .facts{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:6px 12px;font-size:14px;margin:0 0 12px}
 .facts dt{color:var(--soft)}.facts dd{margin:0}
 .lbl{font-size:13px;color:var(--soft);margin:10px 0 6px}
+.like{margin:12px 0 0;padding:10px 12px;background:var(--chip);border-radius:12px;font-size:14px}
+.like b{font-weight:600}.like small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:14px}.links a{color:var(--soft)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
@@ -88,11 +91,11 @@ details.more summary::after{content:"＋";margin-left:auto;color:var(--soft)}det
     <div class="table" id="table"><div class="empty">Shuffling the deck…</div></div>
     <div class="actions">
       <button class="big pass" id="b-pass" aria-label="Throw it (left arrow)">Throw it</button>
-      <button class="small" id="b-skip" aria-label="Know it already (down arrow)">Know it</button>
+      <button class="small" id="b-later" aria-label="Not sure, show again later (up arrow)">Not sure</button>
       <button class="big smash" id="b-smash" aria-label="Table it (right arrow)">Table it</button>
     </div>
-    <div class="actions" style="grid-template-columns:1fr"><button class="small" id="b-undo" disabled>Undo last</button></div>
-    <p class="hint">Swipe the card, or use ← and → on a keyboard. “Know it” = you own or have played it.</p>
+    <div class="actions" style="grid-template-columns:1fr 1fr"><button class="small" id="b-skip" aria-label="Know it already (down arrow)">Know it</button><button class="small" id="b-undo" disabled>Undo last</button></div>
+    <p class="hint">Swipe the card, or use ← → on a keyboard. “Not sure” brings it back later; “Know it” = you own or have played it. Neither changes your taste.</p>
     <div class="note" id="store-note" hidden></div>
   </section>
 
@@ -119,6 +122,9 @@ const safeImg = s => typeof s === "string" && s.startsWith("data:image/") ? s : 
 
 let pool = [], byId = {}, swipes = {}, history = [], current = null, db = null, wildcard = false;
 let moreOpen = false; try { moreOpen = localStorage.getItem("tot-more") === "1"; } catch {}
+let myGames = [], later = {};  // later: id -> swipe count when "Not sure" was pressed
+try { later = JSON.parse(localStorage.getItem("tot-later") || "{}") || {}; } catch {}
+const LATER_GAP = 15;          // a "Not sure" card returns after this many more swipes
 
 /* ---------- taste model: counting tables and throws per feature ---------- */
 const weightBucket = w => w < 2 ? "Light" : w < 3 ? "Medium" : w < 3.8 ? "Medium-heavy" : "Heavy";
@@ -157,12 +163,28 @@ function scoreAll() {
   });
 }
 function nextCard() {
-  const ranked = scoreAll().filter(x => !swipes[x.g.id]).sort((a, b) => b.score - a.score);
+  const n = swipedCount();
+  const ranked = scoreAll().filter(x => !swipes[x.g.id] && !(x.g.id in later && n < later[x.g.id] + LATER_GAP))
+    .sort((a, b) => b.score - a.score);
   if (!ranked.length) return null;
   wildcard = ranked.length > 10 && Math.random() < .15;  // now and then, something different
   const pick = wildcard ? ranked[5 + Math.floor(Math.random() * Math.min(35, ranked.length - 5))] : ranked[0];
   return pick;
 }
+
+/* ---------- "plays most like" games you rated ---------- */
+function closest(g) {
+  const a = new Set([...g.mechanics, ...g.categories]);
+  return myGames.map(m => {
+    const b = new Set([...m.mechanics, ...m.categories]);
+    const shared = [...a].filter(x => b.has(x));
+    const jac = shared.length / (new Set([...a, ...b]).size || 1);
+    const sim = .75 * jac + .25 * (1 - Math.min(1, Math.abs((m.weight || 0) - (g.weight || 0)) / 4));
+    return {m, sim, shared: g.mechanics.filter(x => b.has(x))};
+  }).filter(x => x.shared.length).sort((x, y) => y.sim - x.sim).slice(0, 2);
+}
+const ratingWord = r => r >= 9 ? "loved" : r >= 7.5 ? "liked" : r >= 6 ? "were lukewarm on" : "disliked";
+const swipedCount = () => Object.keys(swipes).length;
 
 /* ---------- rendering ---------- */
 function renderCard() {
@@ -191,6 +213,9 @@ function renderCard() {
       </ul>
       ${g.because ? `<p class="why">Fans of <strong>${esc(g.because)}</strong> loved this.</p>` : ""}
       ${liked.length ? `<p class="why">Like games you tabled: <strong>${liked.map(esc).join(", ")}</strong></p>` : ""}
+      ${(() => { const c = closest(g); if (!c.length) return "";
+        return `<div class="like">Plays most like ${c.map(x => `<b>${esc(x.m.name)}</b> (you ${esc(ratingWord(x.m.rating))} it, ${esc(x.m.rating)})`).join(" and ")}
+          <small>Shared: ${esc([...new Set(c.flatMap(x => x.shared))].slice(0, 4).join(", "))}</small></div>`; })()}
       <details class="more" id="more" ${moreOpen ? "open" : ""}>
         <summary>More about this game</summary>
         ${g.description ? `<p class="desc">${esc(g.description)}</p>` : ""}
@@ -205,7 +230,12 @@ function renderCard() {
         ${g.mechanics.length ? `<div class="lbl">Mechanics</div><ul class="chips">${g.mechanics.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
         ${g.categories.length ? `<div class="lbl">Themes</div><ul class="chips">${g.categories.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
       </details>
-      <a class="bgg" href="https://boardgamegeek.com/boardgame/${encodeURIComponent(g.id)}">Open on BGG ↗</a>
+      <div class="links">
+        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.name + " how to play")}">How to play ↗</a>
+        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.name + " board game review")}">Video reviews ↗</a>
+        <a href="https://www.shutupandsitdown.com/?s=${encodeURIComponent(g.name.split(":")[0])}">SU&amp;SD ↗</a>
+        <a href="https://boardgamegeek.com/boardgame/${encodeURIComponent(g.id)}">BGG ↗</a>
+      </div>
     </div>
   </article>`;
   $("more").addEventListener("toggle", e => { moreOpen = e.target.open; try { localStorage.setItem("tot-more", moreOpen ? "1" : ""); } catch {} });
@@ -245,19 +275,28 @@ async function save(id, value) {
 function decide(choice) {
   if (!current) return;
   const g = current.g, card = $("card");
-  swipes[g.id] = {choice, name: g.name, t: Date.now()};
-  history.push(g.id);
-  save(g.id, swipes[g.id]);
+  if (choice === "later") {
+    later[g.id] = swipedCount(); history.push({id: g.id, later: true});
+    try { localStorage.setItem("tot-later", JSON.stringify(later)); } catch {}
+  } else {
+    delete later[g.id];
+    swipes[g.id] = {choice, name: g.name, t: Date.now()};
+    history.push({id: g.id});
+    save(g.id, swipes[g.id]);
+  }
   if (card && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const dx = choice === "table" ? 600 : choice === "throw" ? -600 : 0;
-    card.style.transform = `translate(${dx}px, ${choice === "skip" ? 400 : 0}px) rotate(${dx / 20}deg)`;
+    const dy = choice === "skip" ? 400 : choice === "later" ? -400 : 0;
+    card.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 20}deg)`;
     card.style.opacity = "0";
     setTimeout(renderCard, 220);
   } else renderCard();
 }
 function undo() {
-  const id = history.pop(); if (!id) return;
-  delete swipes[id]; save(id, null); renderCard();
+  const h = history.pop(); if (!h) return;
+  if (h.later) { delete later[h.id]; try { localStorage.setItem("tot-later", JSON.stringify(later)); } catch {} }
+  else { delete swipes[h.id]; save(h.id, null); }
+  renderCard();
 }
 function bindDrag(card) {
   let x0 = null, dx = 0;
@@ -279,14 +318,14 @@ function tab(name) {
 }
 
 $("b-smash").onclick = () => decide("table"); $("b-pass").onclick = () => decide("throw");
-$("b-skip").onclick = () => decide("skip"); $("b-undo").onclick = undo;
+$("b-skip").onclick = () => decide("skip"); $("b-later").onclick = () => decide("later"); $("b-undo").onclick = undo;
 $("t-deck").onclick = () => tab("deck"); $("t-smashed").onclick = () => tab("smashed"); $("t-taste").onclick = () => tab("taste");
 document.addEventListener("keydown", e => {
   if ($("v-deck").hidden || e.target.closest("input,textarea")) return;
-  if (e.key === "ArrowRight") decide("table"); if (e.key === "ArrowLeft") decide("throw"); if (e.key === "ArrowDown") decide("skip");
+  if (e.key === "ArrowRight") decide("table"); if (e.key === "ArrowLeft") decide("throw"); if (e.key === "ArrowDown") decide("skip"); if (e.key === "ArrowUp") decide("later");
 });
 $("smashed").addEventListener("click", e => { const id = e.target.dataset?.unsmash; if (!id) return;
-  delete swipes[id]; history = history.filter(h => h !== id); save(id, null); renderSmashed(); });
+  delete swipes[id]; history = history.filter(h => h.id !== id); save(id, null); renderSmashed(); });
 $("b-copy").onclick = async () => {
   const names = Object.entries(swipes).filter(([, s]) => s.choice === "table").map(([id]) => byId[id]?.name).filter(Boolean);
   try { await navigator.clipboard.writeText(names.join("\n")); $("copied").textContent = "Copied"; } catch { $("copied").textContent = "Couldn't copy"; }
@@ -294,8 +333,8 @@ $("b-copy").onclick = async () => {
 $("b-reset").onclick = () => { $("reset-ask").hidden = false; };
 $("b-reset-no").onclick = () => { $("reset-ask").hidden = true; };
 $("b-reset-yes").onclick = async () => {
-  const ids = Object.keys(swipes); swipes = {}; history = []; $("reset-ask").hidden = true;
-  try { localStorage.removeItem("tot-swipes"); } catch {}
+  const ids = Object.keys(swipes); swipes = {}; history = []; later = {}; $("reset-ask").hidden = true;
+  try { localStorage.removeItem("tot-swipes"); localStorage.removeItem("tot-later"); } catch {}
   if (db) for (const id of ids) { try { await db.collection("swipes").doc(id).delete(); } catch {} }
   renderTaste(); renderSmashed();
 };
@@ -306,6 +345,7 @@ async function start() {
     const r = await fetch("pool.json"); pool = await r.json();
   } catch { $("table").innerHTML = `<div class="empty">Couldn't load the deck.</div>`; return; }
   for (const g of pool) { g.mechanics ||= []; g.categories ||= []; g.designers ||= []; byId[g.id] = g; }
+  try { const r2 = await fetch("my_games.json"); if (r2.ok) myGames = (await r2.json()).map(m => ({...m, mechanics: m.mechanics || [], categories: m.categories || []})); } catch {}
   const p = pool.map(g => g.predicted); stats.mu = p.reduce((a, b) => a + b, 0) / p.length;
   stats.sd = Math.sqrt(p.reduce((a, b) => a + (b - stats.mu) ** 2, 0) / p.length) || 1;
   try { swipes = JSON.parse(localStorage.getItem("tot-swipes") || "{}") || {}; } catch { swipes = {}; }

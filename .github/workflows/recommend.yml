@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add recommend_state.json recommendations.csv recommendations.md pool.json
+          git add recommend_state.json recommendations.csv recommendations.md pool.json my_games.json 2>/dev/null || git add pool.json my_games.json
           git diff --cached --quiet && exit 0
           git commit -m "Update recommendations"
           git push

@@ -57,6 +57,7 @@ CSV_FILE = HERE / "recommendations.csv"
 MD_FILE = HERE / "recommendations.md"
 POOL_FILE = HERE / "pool.json"
 SWIPES_FILE = HERE / "swipes.json"  # Table or Throw choices, synced from the page
+MY_GAMES_FILE = HERE / "my_games.json"  # your rated games, for "plays most like ..." on the page
 API = "https://boardgamegeek.com/xmlapi2"
 
 # ------------------------------------------------------------------ settings
@@ -449,6 +450,19 @@ def write_pool(rows: list[dict], details: dict[str, dict]) -> None:
 
 # ------------------------------------------------------------------ main
 
+def write_my_games(collection: dict[str, dict], details: dict[str, dict]) -> None:
+    mine = []
+    for g, v in collection.items():
+        d = details.get(g)
+        if v["rating"] is None or not d:
+            continue
+        mine.append({"id": g, "name": d["name"], "rating": v["rating"], "weight": round(d["weight"], 2),
+                     "mechanics": d["mechanics"], "categories": d["categories"]})
+    mine.sort(key=lambda x: -x["rating"])
+    MY_GAMES_FILE.write_text(json.dumps(mine, ensure_ascii=False), encoding="utf-8")
+    print(f"Wrote {len(mine)} of your rated games to {MY_GAMES_FILE.name}.")
+
+
 def enrich_pool() -> int:
     """Refresh the details of the games already in pool.json (quick; keeps scores and box art)."""
     pool = json.loads(POOL_FILE.read_text(encoding="utf-8"))
@@ -463,6 +477,10 @@ def enrich_pool() -> int:
         g["weight"], g["average"] = round(d["weight"], 2), round(d["average"], 2)
     POOL_FILE.write_text(json.dumps(pool, ensure_ascii=False), encoding="utf-8")
     print(f"Updated details for {sum(1 for g in pool if g['id'] in details)}/{len(pool)} games.")
+    username = os.environ.get("BGG_USERNAME")
+    if username:
+        collection = fetch_collection(username, rated_only=False)
+        write_my_games(collection, fetch_details(list(collection)))
     return 0
 
 
@@ -484,8 +502,10 @@ def main() -> int:
     # 1. Your ratings and everything you already have.
     collection = fetch_collection(username, rated_only=False)
     # Use BGG's primary (English) names; collection names follow the user's language setting.
-    for g, d in fetch_details(list(collection)).items():
+    my_details = fetch_details(list(collection))
+    for g, d in my_details.items():
         collection[g]["name"] = d["name"] or collection[g]["name"]
+    write_my_games(collection, my_details)
     mine = {g: v["rating"] for g, v in collection.items() if v["rating"] is not None}
     exclude = set(collection)
     swipes = json.loads(SWIPES_FILE.read_text()) if SWIPES_FILE.exists() else {}
