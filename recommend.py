@@ -379,19 +379,29 @@ def item_signal(candidates: list[str], users: dict[str, dict], favourites: dict[
     return out
 
 
-def reasons(game_id: str, fans: list[str], neighbours: dict, favourites: dict[str, str]) -> list[str]:
-    """Your favourites most often also loved (8+) by the users who loved this game."""
+def reasons(game_id: str, fans: list[str], neighbours: dict, favourites: dict[str, str],
+            uses: dict[str, int] | None = None) -> list[str]:
+    """Your favourites that are surprisingly common among the users who loved this game.
+    Scored by how far the count is above what chance would give (a binomial z-score), so a
+    favourite needs real evidence, not two lucky overlaps. `uses` spreads reasons over the deck."""
     lovers = [u for u in fans if neighbours[u]["ratings"].get(game_id, 0) >= LIKED_MIN]
-    if not lovers:
+    n = len(lovers)
+    if n < 3:
         return []
+    total = len(neighbours)
     score = {}
     for fav in favourites:
-        among_lovers = sum(1 for u in lovers if neighbours[u]["ratings"].get(fav, 0) >= LIKED_MIN)
-        overall = sum(1 for nb in neighbours.values() if nb["ratings"].get(fav, 0) >= LIKED_MIN)
-        if among_lovers >= 2 and overall:
-            # how much more common this favourite is among the game's fans than among everyone
-            score[fav] = (among_lovers / len(lovers)) / (overall / len(neighbours))
+        k = sum(1 for u in lovers if neighbours[u]["ratings"].get(fav, 0) >= LIKED_MIN)
+        p = sum(1 for nb in neighbours.values() if nb["ratings"].get(fav, 0) >= LIKED_MIN) / total
+        if k < 3 or p <= 0 or p >= 1:
+            continue
+        z = (k - n * p) / math.sqrt(n * p * (1 - p))
+        if z > 1:  # clearly more than chance
+            score[fav] = z / (1 + (uses or {}).get(fav, 0) / 25)
     best = sorted(score, key=lambda f: -score[f])[:2]
+    if uses is not None:
+        for f in best:
+            uses[f] = uses.get(f, 0) + 1
     return [favourites[f] for f in best]
 
 
@@ -574,7 +584,7 @@ def main() -> int:
         p for p in preds
         if p["id"] in details and base_name(details[p["id"]]["name"]) not in have_bases
     ]
-    rows = []
+    rows, uses = [], {}
     for p in preds:
         d = details.get(p["id"])
         if not d:
@@ -589,7 +599,7 @@ def main() -> int:
             "weight": f"{d['weight']:.1f}",
             "playtime": d["playtime"],
             "players": f"{d['minplayers']}-{d['maxplayers']}",
-            "because_you_liked": " & ".join(reasons(p["id"], p["fans"], neighbours, favourites)),
+            "because_you_liked": " & ".join(reasons(p["id"], p["fans"], neighbours, favourites, uses)),
             "mechanics": ", ".join(d["mechanics"][:4]),
             "bgg_url": f"https://boardgamegeek.com/boardgame/{p['id']}",
             "id": p["id"],
