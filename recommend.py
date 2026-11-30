@@ -213,21 +213,24 @@ def fetch_fans(game_id: str, pages: int) -> dict[str, float]:
     return fans
 
 
-def short_description(raw: str, limit: int = 700) -> str:
-    """BGG descriptions come HTML-escaped with &#10; line breaks; keep the first ~700 characters."""
+def short_description(raw: str, limit: int = 1000) -> str:
+    """BGG descriptions come HTML-escaped with &#10; line breaks; keep about the first 1000
+    characters, cutting a long paragraph at a sentence end."""
     text = html.unescape(html.unescape(raw)).replace("\r", "")
     text = re.sub(r"<[^>]+>", "", text)
-    paras = [p.strip() for p in text.split("\n") if p.strip()]
     out = ""
-    for p in paras:
-        if len(out) + len(p) > limit:
-            if not out:
-                cut = p[:limit].rsplit(". ", 1)[0]
-                out = cut + ("." if not cut.endswith(".") else "") + " …"
-            else:
-                out += "\n\n…"
-            break
-        out = (out + "\n\n" + p) if out else p
+    for para in (p.strip() for p in text.split("\n") if p.strip()):
+        room = limit - len(out)
+        if len(para) <= room:
+            out = f"{out}\n\n{para}" if out else para
+            continue
+        if room > 150:  # enough room for part of this paragraph
+            cut = para[:room]
+            cut = cut[: cut.rfind(". ") + 1] if ". " in cut else cut.rsplit(" ", 1)[0]
+            out = f"{out}\n\n{cut} …" if out else f"{cut} …"
+        else:
+            out += " …"
+        break
     return out
 
 

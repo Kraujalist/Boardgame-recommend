@@ -167,6 +167,9 @@ function nextCard() {
   const ranked = scoreAll().filter(x => !swipes[x.g.id] && !(x.g.id in later && n < later[x.g.id] + LATER_GAP))
     .sort((a, b) => b.score - a.score);
   if (!ranked.length) return null;
+  // "Not sure" cards come back first once enough other cards have been swiped
+  const due = ranked.filter(x => x.g.id in later).sort((a, b) => later[a.g.id] - later[b.g.id])[0];
+  if (due) { wildcard = false; return due; }
   wildcard = ranked.length > 10 && Math.random() < .15;  // now and then, something different
   const pick = wildcard ? ranked[5 + Math.floor(Math.random() * Math.min(35, ranked.length - 5))] : ranked[0];
   return pick;
