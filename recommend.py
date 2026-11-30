@@ -67,7 +67,7 @@ MAX_SEEDS = 15             # favourites used to find similar users
 COMMENT_PAGES = 3          # pages of 100 ratings read per favourite
 MAX_NEIGHBOURS = 250       # users whose collections are read
 MIN_COMMON = 4             # games a user must have rated in common with you
-MIN_FANS = 5               # similar users who must have rated a game for it to count
+MIN_FANS = 8               # similar users who must have rated a game for it to count
 SHRINK = 5                 # pulls predictions with few ratings towards your average
 TOP_N = 40                 # games written to the output files
 POOL_N = 250               # games exported (with box art) for the smash-or-pass page
@@ -356,23 +356,29 @@ def predict(mine: dict[str, float], neighbours: dict[str, dict], exclude: set[st
 
 def item_signal(candidates: list[str], users: dict[str, dict], favourites: dict[str, str],
                 mine: dict[str, float]) -> dict[str, float]:
-    """Game-to-game: how much more often fans of your favourites love a game than users overall
-    (a lift, averaged over your favourites and weighted by how much you love each one)."""
+    """Game-to-game: how much more often fans of your favourites love a game than chance would
+    give (a binomial z-score per favourite, weighted by how much you love it). Games loved by
+    fewer than 10 users get no signal, so a couple of lucky overlaps can't push a niche game up."""
     loved = {u: {g for g, r in rs.items() if r >= LIKED_MIN} for u, rs in users.items()}
     n_users = len(loved) or 1
+    fan_sets = {fav: [s for s in loved.values() if fav in s] for fav in favourites}
     out = {}
     for g in candidates:
-        base = sum(1 for s in loved.values() if g in s) / n_users
-        if base == 0:
+        lovers = sum(1 for s in loved.values() if g in s)
+        if lovers < 10:
+            continue
+        p = lovers / n_users
+        if p >= 1:
             continue
         num = den = 0.0
-        for fav in favourites:
-            fans = [s for s in loved.values() if fav in s]
-            if len(fans) < 5:
+        for fav, fans in fan_sets.items():
+            n = len(fans)
+            if n < 10:
                 continue
-            share = sum(1 for s in fans if g in s) / len(fans)
+            k = sum(1 for s in fans if g in s)
+            z = (k - n * p) / math.sqrt(n * p * (1 - p))
             w = mine.get(fav, LIKED_MIN) - LIKED_MIN + 1
-            num += w * (share / base)
+            num += w * z
             den += w
         if den:
             out[g] = num / den

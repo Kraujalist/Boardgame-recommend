@@ -50,4 +50,5 @@ jobs:
           git add recommend_state.json recommendations.csv recommendations.md pool.json my_games.json 2>/dev/null || git add pool.json my_games.json
           git diff --cached --quiet && exit 0
           git commit -m "Update recommendations"
-          git push
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1
