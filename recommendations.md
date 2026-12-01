@@ -1,46 +1,46 @@
-# Board game recommendations for you (2026-11-30)
+# Board game recommendations for you (2026-12-01)
 
 Predicted rating = what you'd probably rate it, from users whose ratings match yours.
 
 | # | Game | Predicted | BGG # | Weight | Time | Players | Because you liked |
 |---|------|-----------|-------|--------|------|---------|-------------------|
-| 1 | [Watergate](https://boardgamegeek.com/boardgame/274364) (2019) | 8.5 | 194 | 2.3 | 60 min | 2-2 | Cosmic Encounter & Concordia |
-| 2 | [Istanbul](https://boardgamegeek.com/boardgame/148949) (2014) | 8.6 | 196 | 2.6 | 60 min | 2-5 | Cockroach Poker & Res Arcana |
-| 3 | [Terra Mystica](https://boardgamegeek.com/boardgame/120677) (2012) | 8.9 | 36 | 4.0 | 150 min | 2-5 | Great Western Trail & Concordia |
-| 4 | [Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases](https://boardgamegeek.com/boardgame/2511) (1981) | 8.2 | 213 | 2.7 | 120 min | 1-8 | Inis & Cockroach Poker |
-| 5 | [Welcome To...](https://boardgamegeek.com/boardgame/233867) (2018) | 8.4 | 219 | 1.8 | 25 min | 1-100 | Quacks & Res Arcana |
-| 6 | [Troyes](https://boardgamegeek.com/boardgame/73439) (2010) | 8.4 | 143 | 3.4 | 90 min | 1-4 | Hansa Teutonica & Inis |
-| 7 | [Nusfjord](https://boardgamegeek.com/boardgame/234277) (2017) | 8.7 | 389 | 2.9 | 100 min | 1-5 | Concordia & Res Arcana |
-| 8 | [Star Wars: Imperial Assault](https://boardgamegeek.com/boardgame/164153) (2014) | 8.6 | 88 | 3.3 | 120 min | 2-5 | Summoner Wars: Master Set & Summoner Wars: Alliances Master Set |
-| 9 | [Rajas of the Ganges](https://boardgamegeek.com/boardgame/220877) (2017) | 8.8 | 170 | 2.9 | 75 min | 2-4 | Hansa Teutonica & Concordia |
-| 10 | [Village](https://boardgamegeek.com/boardgame/104006) (2011) | 8.6 | 253 | 3.1 | 90 min | 2-4 | Quacks & 7 Wonders Duel |
-| 11 | [The Voyages of Marco Polo](https://boardgamegeek.com/boardgame/171623) (2015) | 8.6 | 124 | 3.2 | 100 min | 2-4 | Hansa Teutonica & Cosmic Encounter |
-| 12 | [The Taverns of Tiefenthal](https://boardgamegeek.com/boardgame/269207) (2019) | 8.4 | 251 | 2.7 | 60 min | 2-4 | Quacks & Res Arcana |
-| 13 | [Skull](https://boardgamegeek.com/boardgame/92415) (2011) | 8.2 | 509 | 1.1 | 45 min | 3-6 | Cosmic Encounter & Cockroach Poker |
-| 14 | [Nidavellir](https://boardgamegeek.com/boardgame/293014) (2020) | 8.5 | 261 | 2.1 | 45 min | 2-5 | Res Arcana & 7 Wonders Duel |
-| 15 | [Rococo: Deluxe Edition](https://boardgamegeek.com/boardgame/296100) (2020) | 8.7 | - | 3.1 | 120 min | 1-5 | Inis & Hansa Teutonica |
-| 16 | [Cozy Stickerville](https://boardgamegeek.com/boardgame/456440) (2026) | 8.9 | 469 | 1.2 | 30 min | 1-6 | Res Arcana & Harmonies |
-| 17 | [Codenames](https://boardgamegeek.com/boardgame/178900) (2015) | 8.0 | 162 | 1.3 | 15 min | 2-8 | Cockroach Poker & Summoner Wars: Master Set |
-| 18 | [Mombasa](https://boardgamegeek.com/boardgame/172386) (2015) | 8.5 | 148 | 3.9 | 150 min | 2-4 | Hansa Teutonica & Great Western Trail |
-| 19 | [Trajan](https://boardgamegeek.com/boardgame/102680) (2011) | 8.5 | 151 | 3.6 | 120 min | 2-4 | Hansa Teutonica & Quacks |
-| 20 | [Memoir '44](https://boardgamegeek.com/boardgame/10630) (2004) | 8.4 | 231 | 2.3 | 45 min | 2-4 | Quacks & Hansa Teutonica |
-| 21 | [Root](https://boardgamegeek.com/boardgame/237182) (2018) | 8.3 | 34 | 3.8 | 90 min | 2-4 | Arcs & Inis |
-| 22 | [Legendary: A Marvel Deck Building Game](https://boardgamegeek.com/boardgame/129437) (2012) | 8.5 | 289 | 2.4 | 60 min | 1-5 | Summoner Wars: Alliances Master Set & Summoner Wars: Master Set |
-| 23 | [Tyrants of the Underdark](https://boardgamegeek.com/boardgame/189932) (2016) | 8.6 | 166 | 2.6 | 60 min | 2-4 | Inis & Cosmic Encounter |
-| 24 | [Gùgōng](https://boardgamegeek.com/boardgame/250458) (2018) | 8.6 | 505 | 3.1 | 90 min | 1-5 | Concordia & Great Western Trail |
-| 25 | [The Quest for El Dorado](https://boardgamegeek.com/boardgame/217372) (2017) | 8.4 | 119 | 1.9 | 60 min | 2-4 | Quacks & Arcs |
-| 26 | [Android: Netrunner](https://boardgamegeek.com/boardgame/124742) (2012) | 8.2 | 85 | 3.4 | 45 min | 2-2 | Summoner Wars: Master Set & Cosmic Encounter |
-| 27 | [Undaunted: Normandy](https://boardgamegeek.com/boardgame/268864) (2019) | 8.4 | 189 | 2.3 | 60 min | 2-2 | Res Arcana & Quacks |
-| 28 | [Millennium Blades](https://boardgamegeek.com/boardgame/151347) (2016) | 8.7 | 542 | 3.6 | 120 min | 2-5 | Summoner Wars: Alliances Master Set & Cosmic Encounter |
-| 29 | [Beyond the Sun](https://boardgamegeek.com/boardgame/317985) (2020) | 8.5 | 115 | 3.2 | 120 min | 2-4 | Concordia & Arcs |
-| 30 | [Earth](https://boardgamegeek.com/boardgame/350184) (2023) | 8.2 | 217 | 2.9 | 90 min | 1-5 | Res Arcana & Great Western Trail |
-| 31 | [Tichu](https://boardgamegeek.com/boardgame/215) (1991) | 8.6 | 255 | 2.3 | 90 min | 3-10 | Monikers & SCOUT |
-| 32 | [Le Havre](https://boardgamegeek.com/boardgame/35677) (2008) | 8.1 | 84 | 3.7 | 150 min | 1-5 | Res Arcana & Concordia |
-| 33 | [Thunder Road: Vendetta](https://boardgamegeek.com/boardgame/342070) (2023) | 8.0 | 222 | 2.0 | 75 min | 2-4 | Hansa Teutonica & Arcs |
-| 34 | [Captain Sonar](https://boardgamegeek.com/boardgame/171131) (2016) | 7.8 | 250 | 2.2 | 60 min | 2-8 | Monikers & Cockroach Poker |
-| 35 | [Ora et Labora](https://boardgamegeek.com/boardgame/70149) (2011) | 8.3 | 249 | 3.9 | 180 min | 1-4 | Quacks & Concordia |
-| 36 | [Patchwork](https://boardgamegeek.com/boardgame/163412) (2014) | 7.9 | 149 | 1.6 | 30 min | 2-2 | Quacks & Summoner Wars: Master Set |
-| 37 | [Carnegie](https://boardgamegeek.com/boardgame/310873) (2022) | 8.4 | 130 | 3.8 | 120 min | 1-4 | Hansa Teutonica & Concordia |
-| 38 | [Caverna: The Cave Farmers](https://boardgamegeek.com/boardgame/102794) (2013) | 8.5 | 64 | 3.8 | 210 min | 1-7 | Res Arcana & Great Western Trail |
-| 39 | [Dungeon Petz](https://boardgamegeek.com/boardgame/97207) (2011) | 8.2 | 391 | 3.6 | 90 min | 2-4 | Summoner Wars: Master Set & Summoner Wars: Alliances Master Set |
-| 40 | [Targi](https://boardgamegeek.com/boardgame/118048) (2012) | 8.3 | 178 | 2.3 | 60 min | 2-2 | Summoner Wars: Master Set & Res Arcana |
+| 1 | [Azul: Summer Pavilion](https://boardgamegeek.com/boardgame/287954) (2019) | 8.0 | 248 | 2.1 | 45 min | 2-4 | Res Arcana & Inis |
+| 2 | [Andromeda's Edge](https://boardgamegeek.com/boardgame/358661) (2024) | 8.1 | 160 | 3.7 | 160 min | 2-5 | Hansa Teutonica & Arcs |
+| 3 | [Arboretum](https://boardgamegeek.com/boardgame/140934) (2015) | 7.8 | 454 | 2.1 | 30 min | 2-4 | SCOUT & Inis |
+| 4 | [Space Base](https://boardgamegeek.com/boardgame/242302) (2018) | 8.0 | 232 | 2.1 | 60 min | 2-5 | Quacks & Res Arcana |
+| 5 | [The Vale of Eternity](https://boardgamegeek.com/boardgame/385529) (2023) | 8.2 | 336 | 2.1 | 45 min | 2-4 | Res Arcana & Quacks |
+| 6 | [Takenoko](https://boardgamegeek.com/boardgame/70919) (2011) | 7.8 | 456 | 2.0 | 45 min | 2-4 | Summoner Wars: Master Set & Quacks |
+| 7 | [Poker](https://boardgamegeek.com/boardgame/1115) (1810) | 8.5 | 1429 | 2.4 | 60 min | 2-10 | SCOUT & Monikers |
+| 8 | [The Resistance: Avalon](https://boardgamegeek.com/boardgame/128882) (2012) | 7.8 | 240 | 1.7 | 30 min | 5-10 | Cockroach Poker & Cosmic Encounter |
+| 9 | [Coimbra](https://boardgamegeek.com/boardgame/245638) (2018) | 7.9 | 269 | 3.2 | 90 min | 2-4 | Hansa Teutonica & Concordia |
+| 10 | [Twice as Clever!](https://boardgamegeek.com/boardgame/269210) (2019) | 8.1 | 489 | 2.3 | 30 min | 1-4 | Res Arcana & Quacks |
+| 11 | [Lords of Hellas](https://boardgamegeek.com/boardgame/222509) (2018) | 8.4 | 514 | 3.3 | 90 min | 1-4 | Summoner Wars: Master Set & Cosmic Encounter |
+| 12 | [Point Salad](https://boardgamegeek.com/boardgame/274960) (2019) | 7.8 | 615 | 1.2 | 30 min | 2-6 | Res Arcana & SCOUT |
+| 13 | [A Game of Thrones: The Board Game (Second Edition)](https://boardgamegeek.com/boardgame/103343) (2011) | 8.0 | 242 | 3.7 | 240 min | 3-6 | 7 Wonders Duel & Inis |
+| 14 | [Life of the Amazonia](https://boardgamegeek.com/boardgame/368305) (2023) | 8.3 | 433 | 2.9 | 150 min | 1-4 | Hansa Teutonica & Inis |
+| 15 | [Imperium: Classics](https://boardgamegeek.com/boardgame/318184) (2021) | 8.0 | 335 | 3.6 | 160 min | 1-4 | Res Arcana & Summoner Wars: Master Set |
+| 16 | [Ark Nova](https://boardgamegeek.com/boardgame/342942) (2021) | 8.4 | 2 | 3.8 | 150 min | 1-4 | Great Western Trail & Concordia |
+| 17 | [Ultimate Railroads](https://boardgamegeek.com/boardgame/329591) (2021) | 8.7 | - | 3.3 | 120 min | 1-4 | Res Arcana & Great Western Trail |
+| 18 | [Imperium: Legends](https://boardgamegeek.com/boardgame/318182) (2021) | 8.2 | 458 | 3.8 | 160 min | 1-4 | Res Arcana & Summoner Wars: Master Set |
+| 19 | [Endless Winter: Paleoamericans](https://boardgamegeek.com/boardgame/305096) (2022) | 8.1 | 353 | 3.3 | 120 min | 1-4 | Res Arcana & Cockroach Poker |
+| 20 | [Pirates of Maracaibo](https://boardgamegeek.com/boardgame/397385) (2023) | 8.3 | 373 | 2.9 | 100 min | 1-4 | Concordia & SCOUT |
+| 21 | [Kingdomino](https://boardgamegeek.com/boardgame/204583) (2016) | 8.2 | 337 | 1.2 | 25 min | 2-4 | Harmonies & Quacks |
+| 22 | [Skull King](https://boardgamegeek.com/boardgame/150145) (2013) | 7.9 | 286 | 1.7 | 30 min | 2-8 | SCOUT & Res Arcana |
+| 23 | [Spirit Island](https://boardgamegeek.com/boardgame/162886) (2017) | 7.8 | 11 | 4.1 | 120 min | 1-4 | Arcs & Inis |
+| 24 | [The Manhattan Project](https://boardgamegeek.com/boardgame/63628) (2012) | 8.2 | 591 | 3.0 | 120 min | 2-5 | Cockroach Poker & Great Western Trail |
+| 25 | [War of the Ring](https://boardgamegeek.com/boardgame/9609) (2004) | 8.2 | 229 | 3.8 | 120 min | 2-4 | Hansa Teutonica & Summoner Wars: Alliances Master Set |
+| 26 | [BattleLore: Second Edition](https://boardgamegeek.com/boardgame/146439) (2013) | 8.3 | 480 | 2.7 | 90 min | 2-2 | Summoner Wars: Alliances Master Set & Summoner Wars: Master Set |
+| 27 | [Hot Streak](https://boardgamegeek.com/boardgame/446497) (2025) | 8.1 | 284 | 1.2 | 20 min | 2-99 | Monikers & Quacks |
+| 28 | [Mission: Red Planet (Second/Third Edition)](https://boardgamegeek.com/boardgame/176920) (2015) | 8.2 | 446 | 2.2 | 90 min | 2-6 | Summoner Wars: Master Set & Summoner Wars: Alliances Master Set |
+| 29 | [Eternal Decks](https://boardgamegeek.com/boardgame/424981) (2025) | 8.6 | 390 | 2.9 | 40 min | 1-4 | Arcs & Concordia |
+| 30 | [Puerto Rico](https://boardgamegeek.com/boardgame/3076) (2002) | 8.3 | 58 | 3.3 | 150 min | 3-5 | Great Western Trail & Concordia |
+| 31 | [Dominion](https://boardgamegeek.com/boardgame/36218) (2008) | 8.0 | 147 | 2.3 | 30 min | 2-4 | 7 Wonders Duel & Harmonies |
+| 32 | [MicroMacro: Crime City](https://boardgamegeek.com/boardgame/318977) (2020) | 8.1 | 308 | 1.1 | 45 min | 1-4 | Great Western Trail & Quacks |
+| 33 | [Nemesis](https://boardgamegeek.com/boardgame/167355) (2018) | 8.1 | 25 | 3.5 | 180 min | 1-5 | Great Western Trail & Monikers |
+| 34 | [Two Rooms and a Boom](https://boardgamegeek.com/boardgame/134352) (2013) | 8.1 | 1239 | 1.5 | 20 min | 6-30 | Monikers & Cockroach Poker |
+| 35 | [Sea Salt & Paper](https://boardgamegeek.com/boardgame/367220) (2022) | 8.1 | 252 | 1.5 | 45 min | 2-4 | SCOUT & Res Arcana |
+| 36 | [Forest Shuffle: Dartmoor](https://boardgamegeek.com/boardgame/438402) (2025) | 8.2 | 867 | 2.3 | 60 min | 2-5 | Harmonies & Great Western Trail |
+| 37 | [The Princes of Florence](https://boardgamegeek.com/boardgame/555) (2000) | 8.1 | 314 | 3.2 | 100 min | 1-5 | Res Arcana & Hansa Teutonica |
+| 38 | [Star Wars: X-Wing Miniatures Game](https://boardgamegeek.com/boardgame/103885) (2012) | 8.2 | 210 | 2.5 | 45 min | 2-2 | Summoner Wars: Alliances Master Set & Summoner Wars: Master Set |
+| 39 | [The Gang](https://boardgamegeek.com/boardgame/411567) (2024) | 8.1 | 350 | 1.6 | 20 min | 3-6 | SCOUT & Cockroach Poker |
+| 40 | [Cascadia](https://boardgamegeek.com/boardgame/295947) (2021) | 8.0 | 63 | 1.8 | 45 min | 1-4 | Quacks & Harmonies |

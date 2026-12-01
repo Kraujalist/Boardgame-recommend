@@ -1,41 +1,41 @@
 rank,name,year,predicted,fans,bgg_rank,weight,playtime,players,because_you_liked,mechanics,bgg_url
-1,Watergate,2019,8.5,17,194,2.3,60,2-2,Cosmic Encounter & Concordia,"Action / Event, Campaign / Battle Card Driven, Connections, Hand Management",https://boardgamegeek.com/boardgame/274364
-2,Istanbul,2014,8.6,35,196,2.6,60,2-5,Cockroach Poker & Res Arcana,"Contracts, Dice Rolling, Grid Movement, Mancala",https://boardgamegeek.com/boardgame/148949
-3,Terra Mystica,2012,8.9,62,36,4.0,150,2-5,Great Western Trail & Concordia,"Chaining, End Game Bonuses, Hexagon Grid, Income",https://boardgamegeek.com/boardgame/120677
-4,Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases,1981,8.2,20,213,2.7,120,1-8,Inis & Cockroach Poker,"Cooperative Game, Deduction, Narrative Choice / Paragraph, Solo / Solitaire Game",https://boardgamegeek.com/boardgame/2511
-5,Welcome To...,2018,8.4,51,219,1.8,25,1-100,Quacks & Res Arcana,"Bingo, Contracts, End Game Bonuses, Multi-Use Cards",https://boardgamegeek.com/boardgame/233867
-6,Troyes,2010,8.4,24,143,3.4,90,1-4,Hansa Teutonica & Inis,"Area Majority / Influence, Dice Rolling, End Game Bonuses, Events",https://boardgamegeek.com/boardgame/73439
-7,Nusfjord,2017,8.7,10,389,2.9,100,1-5,Concordia & Res Arcana,"Open Drafting, Turn Order: Claim Action, Worker Placement",https://boardgamegeek.com/boardgame/234277
-8,Star Wars: Imperial Assault,2014,8.6,22,88,3.3,120,2-5,Summoner Wars: Master Set & Summoner Wars: Alliances Master Set,"Dice Rolling, Die Icon Resolution, Grid Movement, Line of Sight",https://boardgamegeek.com/boardgame/164153
-9,Rajas of the Ganges,2017,8.8,26,170,2.9,75,2-4,Hansa Teutonica & Concordia,"Connections, Dice Rolling, Race, Tile Placement",https://boardgamegeek.com/boardgame/220877
-10,Village,2011,8.6,17,253,3.1,90,2-4,Quacks & 7 Wonders Duel,"Area Majority / Influence, Contracts, Set Collection, Turn Order: Claim Action",https://boardgamegeek.com/boardgame/104006
-11,The Voyages of Marco Polo,2015,8.6,24,124,3.2,100,2-4,Hansa Teutonica & Cosmic Encounter,"Contracts, Dice Rolling, End Game Bonuses, Point to Point Movement",https://boardgamegeek.com/boardgame/171623
-12,The Taverns of Tiefenthal,2019,8.4,19,251,2.7,60,2-4,Quacks & Res Arcana,"Deck, Bag, and Pool Building, Dice Rolling, Open Drafting, Turn Order: Progressive",https://boardgamegeek.com/boardgame/269207
-13,Skull,2011,8.2,56,509,1.1,45,3-6,Cosmic Encounter & Cockroach Poker,"Auction / Bidding, Auction: Turn Order Until Pass, Bids As Wagers, Hand Management",https://boardgamegeek.com/boardgame/92415
-14,Nidavellir,2020,8.5,19,261,2.1,45,2-5,Res Arcana & 7 Wonders Duel,"Auction / Bidding, Auction: Multiple Lot, Auction: Sealed Bid, Constrained Bidding",https://boardgamegeek.com/boardgame/293014
-15,Rococo: Deluxe Edition,2020,8.7,16,,3.1,120,1-5,Inis & Hansa Teutonica,"Area Majority / Influence, Deck, Bag, and Pool Building, Delayed Purchase, End Game Bonuses",https://boardgamegeek.com/boardgame/296100
-16,Cozy Stickerville,2026,8.9,8,469,1.2,30,1-6,Res Arcana & Harmonies,"Cooperative Game, Legacy Game, Narrative Choice / Paragraph, Scenario / Mission / Campaign Game",https://boardgamegeek.com/boardgame/456440
-17,Codenames,2015,8.0,98,162,1.3,15,2-8,Cockroach Poker & Summoner Wars: Master Set,"Communication Limits, Deduction, Memory, Race",https://boardgamegeek.com/boardgame/178900
-18,Mombasa,2015,8.5,14,148,3.9,150,2-4,Hansa Teutonica & Great Western Trail,"Action Queue, Area Majority / Influence, Deck, Bag, and Pool Building, Hand Management",https://boardgamegeek.com/boardgame/172386
-19,Trajan,2011,8.5,15,151,3.6,120,2-4,Hansa Teutonica & Quacks,"Area Movement, Hand Management, Mancala, Open Drafting",https://boardgamegeek.com/boardgame/102680
-20,Memoir '44,2004,8.4,22,231,2.3,45,2-4,Quacks & Hansa Teutonica,"Area Majority / Influence, Campaign / Battle Card Driven, Command Cards, Dice Rolling",https://boardgamegeek.com/boardgame/10630
-21,Root,2018,8.3,96,34,3.8,90,2-4,Arcs & Inis,"Action / Event, Action Points, Action Queue, Action Retrieval",https://boardgamegeek.com/boardgame/237182
-22,Legendary: A Marvel Deck Building Game,2012,8.5,22,289,2.4,60,1-5,Summoner Wars: Alliances Master Set & Summoner Wars: Master Set,"Deck, Bag, and Pool Building, Events, Open Drafting, Semi-Cooperative Game",https://boardgamegeek.com/boardgame/129437
-23,Tyrants of the Underdark,2016,8.6,20,166,2.6,60,2-4,Inis & Cosmic Encounter,"Area Majority / Influence, Connections, Deck, Bag, and Pool Building, Delayed Purchase",https://boardgamegeek.com/boardgame/189932
-24,Gùgōng,2018,8.6,16,505,3.1,90,1-5,Concordia & Great Western Trail,"Area Majority / Influence, Hand Management, Set Collection, Worker Placement",https://boardgamegeek.com/boardgame/250458
-25,The Quest for El Dorado,2017,8.4,57,119,1.9,60,2-4,Quacks & Arcs,"Deck, Bag, and Pool Building, Delayed Purchase, Grid Movement, Hand Management",https://boardgamegeek.com/boardgame/217372
-26,Android: Netrunner,2012,8.2,28,85,3.4,45,2-2,Summoner Wars: Master Set & Cosmic Encounter,"Action Points, Deck Construction, Hand Management, Race",https://boardgamegeek.com/boardgame/124742
-27,Undaunted: Normandy,2019,8.4,23,189,2.3,60,2-2,Res Arcana & Quacks,"Command Cards, Deck, Bag, and Pool Building, Dice Rolling, Hand Management",https://boardgamegeek.com/boardgame/268864
-28,Millennium Blades,2016,8.7,10,542,3.6,120,2-5,Summoner Wars: Alliances Master Set & Cosmic Encounter,"Commodity Speculation, Deck, Bag, and Pool Building, Hand Management, Open Drafting",https://boardgamegeek.com/boardgame/151347
-29,Beyond the Sun,2020,8.5,32,115,3.2,120,2-4,Concordia & Arcs,"Area Majority / Influence, Contracts, End Game Bonuses, Events",https://boardgamegeek.com/boardgame/317985
-30,Earth,2023,8.2,41,217,2.9,90,1-5,Res Arcana & Great Western Trail,"Contracts, End Game Bonuses, Follow, Hand Management",https://boardgamegeek.com/boardgame/350184
-31,Tichu,1991,8.6,14,255,2.3,90,3-10,Monikers & SCOUT,"Hand Management, Ladder Climbing, Predictive Bid, Team-Based Game",https://boardgamegeek.com/boardgame/215
-32,Le Havre,2008,8.1,33,84,3.7,150,1-5,Res Arcana & Concordia,"Automatic Resource Growth, End Game Bonuses, Increase Value of Unchosen Resources, Loans",https://boardgamegeek.com/boardgame/35677
-33,Thunder Road: Vendetta,2023,8.0,19,222,2.0,75,2-4,Hansa Teutonica & Arcs,"Dice Rolling, Die Icon Resolution, Grid Movement, Hexagon Grid",https://boardgamegeek.com/boardgame/342070
-34,Captain Sonar,2016,7.8,35,250,2.2,60,2-8,Monikers & Cockroach Poker,"Deduction, Grid Movement, Hidden Movement, Line Drawing",https://boardgamegeek.com/boardgame/171131
-35,Ora et Labora,2011,8.3,9,249,3.9,180,1-4,Quacks & Concordia,"Increase Value of Unchosen Resources, Modular Board, Network and Route Building, Worker Placement",https://boardgamegeek.com/boardgame/70149
-36,Patchwork,2014,7.9,77,149,1.6,30,2-2,Quacks & Summoner Wars: Master Set,"Grid Coverage, Income, Open Drafting, Rondel",https://boardgamegeek.com/boardgame/163412
-37,Carnegie,2022,8.4,16,130,3.8,120,1-4,Hansa Teutonica & Concordia,"Action Retrieval, Area Movement, Connections, End Game Bonuses",https://boardgamegeek.com/boardgame/310873
-38,Caverna: The Cave Farmers,2013,8.5,37,64,3.8,210,1-7,Res Arcana & Great Western Trail,"Automatic Resource Growth, Increase Value of Unchosen Resources, Solo / Solitaire Game, Tile Placement",https://boardgamegeek.com/boardgame/102794
-39,Dungeon Petz,2011,8.2,13,391,3.6,90,2-4,Summoner Wars: Master Set & Summoner Wars: Alliances Master Set,"Auction / Bidding, Contracts, End Game Bonuses, Hand Management",https://boardgamegeek.com/boardgame/97207
-40,Targi,2012,8.3,44,178,2.3,60,2-2,Summoner Wars: Master Set & Res Arcana,"End Game Bonuses, Modular Board, Open Drafting, Pattern Building",https://boardgamegeek.com/boardgame/118048
+1,Azul: Summer Pavilion,2019,8.0,25,248,2.1,45,2-4,Res Arcana & Inis,"End Game Bonuses, Open Drafting, Pattern Building, Set Collection",https://boardgamegeek.com/boardgame/287954
+2,Andromeda's Edge,2024,8.1,10,160,3.7,160,2-5,Hansa Teutonica & Arcs,"Area Majority / Influence, Dice Rolling, End Game Bonuses, Events",https://boardgamegeek.com/boardgame/358661
+3,Arboretum,2015,7.8,38,454,2.1,30,2-4,SCOUT & Inis,"Connections, Hand Management, Move Through Deck, Open Drafting",https://boardgamegeek.com/boardgame/140934
+4,Space Base,2018,8.0,38,232,2.1,60,2-5,Quacks & Res Arcana,"Dice Rolling, Open Drafting, Random Production",https://boardgamegeek.com/boardgame/242302
+5,The Vale of Eternity,2023,8.2,22,336,2.1,45,2-4,Res Arcana & Quacks,"Hand Management, Multi-Use Cards, Open Drafting, Race",https://boardgamegeek.com/boardgame/385529
+6,Takenoko,2011,7.8,37,456,2.0,45,2-4,Summoner Wars: Master Set & Quacks,"Action Points, Contracts, Dice Rolling, Die Icon Resolution",https://boardgamegeek.com/boardgame/70919
+7,Poker,1810,8.5,9,1429,2.4,60,2-10,SCOUT & Monikers,"Auction: Turn Order Until Pass, Betting and Bluffing, Player Elimination, Set Collection",https://boardgamegeek.com/boardgame/1115
+8,The Resistance: Avalon,2012,7.8,37,240,1.7,30,5-10,Cockroach Poker & Cosmic Encounter,"Finale Ending, Hidden Roles, Roles with Asymmetric Information, Simultaneous Action Selection",https://boardgamegeek.com/boardgame/128882
+9,Coimbra,2018,7.9,15,269,3.2,90,2-4,Hansa Teutonica & Concordia,"Action Drafting, Auction / Bidding, Dice Rolling, End Game Bonuses",https://boardgamegeek.com/boardgame/245638
+10,Twice as Clever!,2019,8.1,16,489,2.3,30,1-4,Res Arcana & Quacks,"Dice Rolling, Highest-Lowest Scoring, Paper-and-Pencil, Re-rolling and Locking",https://boardgamegeek.com/boardgame/269210
+11,Lords of Hellas,2018,8.4,8,514,3.3,90,1-4,Summoner Wars: Master Set & Cosmic Encounter,"Area Majority / Influence, Area Movement, Card Play Conflict Resolution, Dice Rolling",https://boardgamegeek.com/boardgame/222509
+12,Point Salad,2019,7.8,35,615,1.2,30,2-6,Res Arcana & SCOUT,"Contracts, End Game Bonuses, Open Drafting, Set Collection",https://boardgamegeek.com/boardgame/274960
+13,A Game of Thrones: The Board Game (Second Edition),2011,8.0,32,242,3.7,240,3-6,7 Wonders Duel & Inis,"Advantage Token, Alliances, Area Majority / Influence, Area Movement",https://boardgamegeek.com/boardgame/103343
+14,Life of the Amazonia,2023,8.3,9,433,2.9,150,1-4,Hansa Teutonica & Inis,"Deck, Bag, and Pool Building, End Game Bonuses, Hexagon Grid, Pattern Building",https://boardgamegeek.com/boardgame/368305
+15,Imperium: Classics,2021,8.0,15,335,3.6,160,1-4,Res Arcana & Summoner Wars: Master Set,"Deck, Bag, and Pool Building, End Game Bonuses, Hand Management, Move Through Deck",https://boardgamegeek.com/boardgame/318184
+16,Ark Nova,2021,8.4,90,2,3.8,150,1-4,Great Western Trail & Concordia,"Auction: Dutch, Contracts, End Game Bonuses, Events",https://boardgamegeek.com/boardgame/342942
+17,Ultimate Railroads,2021,8.7,8,,3.3,120,1-4,Res Arcana & Great Western Trail,"End Game Bonuses, Tech Trees / Tech Tracks, Turn Order: Claim Action, Worker Placement",https://boardgamegeek.com/boardgame/329591
+18,Imperium: Legends,2021,8.2,10,458,3.8,160,1-4,Res Arcana & Summoner Wars: Master Set,"Deck, Bag, and Pool Building, End Game Bonuses, Hand Management, Move Through Deck",https://boardgamegeek.com/boardgame/318182
+19,Endless Winter: Paleoamericans,2022,8.1,12,353,3.3,120,1-4,Res Arcana & Cockroach Poker,"Area Majority / Influence, Deck, Bag, and Pool Building, End Game Bonuses, Hand Management",https://boardgamegeek.com/boardgame/305096
+20,Pirates of Maracaibo,2023,8.3,16,373,2.9,100,1-4,Concordia & SCOUT,"Dice Rolling, Increase Value of Unchosen Resources, Multi-Use Cards, Pieces as Map",https://boardgamegeek.com/boardgame/397385
+21,Kingdomino,2016,8.2,50,337,1.2,25,2-4,Harmonies & Quacks,"Enclosure, Matching, Open Drafting, Tile Placement",https://boardgamegeek.com/boardgame/204583
+22,Skull King,2013,7.9,41,286,1.7,30,2-8,SCOUT & Res Arcana,"Hand Management, Predictive Bid, Rock-Paper-Scissors, Trick-taking",https://boardgamegeek.com/boardgame/150145
+23,Spirit Island,2017,7.8,82,11,4.1,120,1-4,Arcs & Inis,"Action Retrieval, Area Majority / Influence, Automatic Resource Growth, Campaign / Battle Card Driven",https://boardgamegeek.com/boardgame/162886
+24,The Manhattan Project,2012,8.2,8,591,3.0,120,2-5,Cockroach Poker & Great Western Trail,"Action Retrieval, Auction: Dutch Priority, Closed Drafting, Open Drafting",https://boardgamegeek.com/boardgame/63628
+25,War of the Ring,2004,8.2,8,229,3.8,120,2-4,Hansa Teutonica & Summoner Wars: Alliances Master Set,"Action Points, Area Majority / Influence, Area Movement, Campaign / Battle Card Driven",https://boardgamegeek.com/boardgame/9609
+26,BattleLore: Second Edition,2013,8.3,11,480,2.7,90,2-2,Summoner Wars: Alliances Master Set & Summoner Wars: Master Set,"Campaign / Battle Card Driven, Command Cards, Dice Rolling, Grid Movement",https://boardgamegeek.com/boardgame/146439
+27,Hot Streak,2025,8.1,30,284,1.2,20,2-99,Monikers & Quacks,"Betting and Bluffing, Moving Multiple Units, Open Drafting",https://boardgamegeek.com/boardgame/446497
+28,Mission: Red Planet (Second/Third Edition),2015,8.2,14,446,2.2,90,2-6,Summoner Wars: Master Set & Summoner Wars: Alliances Master Set,"Action Retrieval, Area Majority / Influence, Area Movement, Hand Management",https://boardgamegeek.com/boardgame/176920
+29,Eternal Decks,2025,8.6,9,390,2.9,40,1-4,Arcs & Concordia,"Communication Limits, Cooperative Game, Deck, Bag, and Pool Building, Hand Management",https://boardgamegeek.com/boardgame/424981
+30,Puerto Rico,2002,8.3,51,58,3.3,150,3-5,Great Western Trail & Concordia,"Action Drafting, End Game Bonuses, Follow, Hidden Victory Points",https://boardgamegeek.com/boardgame/3076
+31,Dominion,2008,8.0,73,147,2.3,30,2-4,7 Wonders Duel & Harmonies,"Deck, Bag, and Pool Building, Delayed Purchase, Hand Management, Open Drafting",https://boardgamegeek.com/boardgame/36218
+32,MicroMacro: Crime City,2020,8.1,18,308,1.1,45,1-4,Great Western Trail & Quacks,"Cooperative Game, Deduction, Scenario / Mission / Campaign Game, Solo / Solitaire Game",https://boardgamegeek.com/boardgame/318977
+33,Nemesis,2018,8.1,44,25,3.5,180,1-5,Great Western Trail & Monikers,"Action Points, Campaign / Battle Card Driven, Cooperative Game, Dice Rolling",https://boardgamegeek.com/boardgame/167355
+34,Two Rooms and a Boom,2013,8.1,10,1239,1.5,20,6-30,Monikers & Cockroach Poker,"Acting, Elapsed Real Time Ending, Hidden Roles, Real-Time",https://boardgamegeek.com/boardgame/134352
+35,Sea Salt & Paper,2022,8.1,60,252,1.5,45,2-4,SCOUT & Res Arcana,"Hand Management, Melding and Splaying, Open Drafting, Push Your Luck",https://boardgamegeek.com/boardgame/367220
+36,Forest Shuffle: Dartmoor,2025,8.2,10,867,2.3,60,2-5,Harmonies & Great Western Trail,"End Game Bonuses, Hand Management, Layering, Multi-Use Cards",https://boardgamegeek.com/boardgame/438402
+37,The Princes of Florence,2000,8.1,8,314,3.2,100,1-5,Res Arcana & Hansa Teutonica,"Auction / Bidding, End Game Bonuses, Grid Coverage, Tile Placement",https://boardgamegeek.com/boardgame/555
+38,Star Wars: X-Wing Miniatures Game,2012,8.2,20,210,2.5,45,2-2,Summoner Wars: Alliances Master Set & Summoner Wars: Master Set,"Action Queue, Critical Hits and Failures, Dice Rolling, Line of Sight",https://boardgamegeek.com/boardgame/103885
+39,The Gang,2024,8.1,30,350,1.6,20,3-6,SCOUT & Cockroach Poker,"Communication Limits, Cooperative Game, Deduction, Predictive Bid",https://boardgamegeek.com/boardgame/411567
+40,Cascadia,2021,8.0,83,63,1.8,45,1-4,Quacks & Harmonies,"Chaining, End Game Bonuses, Hexagon Grid, Line of Sight",https://boardgamegeek.com/boardgame/295947
